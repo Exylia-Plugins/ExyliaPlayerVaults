@@ -1,0 +1,38 @@
+# Słowa ekranu listy skrytek (screens/vaults.html), po jednym dla każdego t="key". Tokeny kolorów, takie jak {info}, działają
+# tutaj; zachowaj %placeholders%. Linie podpowiedzi są dzielone przez <nl>. Zmiany widać na otwartych ekranach w ciągu kilku sekund.
+title: '{highlight}Skrytki'
+subtitle: '{letters_black}Zapisywane w chwili zamknięcia · otwarte tylko w jednym miejscu naraz'
+own:
+  tooltip: '%vault_name%<nl>{letters_black}Użyto {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · wolne {success}%vault_free%<nl>{primary}Klik {letters_black}· {letters}otwórz<nl>{primary}PPM {letters_black}· {letters}zmień nazwę<nl>{primary}<key:key.sprint> + klik {letters_black}· {letters}zmień ikonę'
+admin:
+  tooltip: '%vault_name%<nl>{letters_black}Użyto {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · wolne {success}%vault_free%<nl>{primary}Klik {letters_black}· {letters}otwórz<nl>{primary}PPM {letters_black}· {letters}zmień nazwę<nl>{primary}<key:key.sprint> + klik {letters_black}· {letters}historia'
+  icon: 'Ikona'
+  clear: 'Opróżnij'
+buy:
+  name: '{success}Kup #%vault_number%'
+  tooltip: '{success}Kup skrytkę #%vault_number%<nl>{letters_black}Jeszcze jedna skrytka, twoja na zawsze.<nl>{letters_black}Cena {highlight}%vault_price%<nl>{success}Klik {letters_black}· {letters}kup'
+locked:
+  name: '{muted}Zablokowana'
+  tooltip: '{warning}Skrytka #%vault_number%<nl>{letters_black}Odblokuje ją wyższa ranga.'
+empty:
+  title: 'Brak skrytek'
+  hint: 'Wyższa ranga odblokowuje więcej'
+foot: '{letters_black}Najedź na skrytkę, aby zobaczyć, co robi każdy klik'
+owner: '{letters_black}Właściciel skrytki'
+unlocked: '{letters}Odblokowane'
+bought: '{letters}Kupione'
+rows: '{letters}Rzędów każda'
+search:
+  hint: '{letters_black}Która skrytka zawiera przedmiot?'
+  button: 'Szukaj'
+nav:
+  vaults: 'Skrytki'
+keys: '{highlight}Klik {letters_black}otwórz   {highlight}PPM {letters_black}zmień nazwę   {highlight}<key:key.sprint> {letters_black}ikona'
+keys_staff: '{highlight}Klik {letters_black}otwórz   {highlight}PPM {letters_black}zmień nazwę   {highlight}<key:key.sprint> {letters_black}historia'
+found:
+  title: '{highlight}Szukaj'
+  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
+  back: '‹ Skrytki'
+  holds: '{letters_black}Zawiera {info}%vault_amount%'
+  go: '{info}Otwórz »'
+  empty: 'Nic tego nie zawiera'

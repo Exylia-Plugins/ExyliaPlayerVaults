@@ -1,0 +1,199 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Ustawienia skrytek, które dostrajasz jako admin. Wszystko inne jest w config.yml.
+
+title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Skrytki"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: BARREL
+    name: "<gradient:{primary}:{secondary_light}>Skrytki</gradient>"
+    lore:
+      - "{letters_black}Ustawienia skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Ile skrytek ma gracz,"
+      - " {letters}jak są duże i co"
+      - " {letters}mogą pomieścić."
+
+  vaults-default-amount:
+    slot: 11
+    material: BARREL
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Domyślne skrytki</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Ile skrytek ma gracz,"
+      - " {letters}który nie ma własnej uprawnienia."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Skrytki{letters_black}: %vaults_vaults_default_amount%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_default_amount_default%"
+      - ""
+      - "%vaults_vaults_default_amount_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.default-amount"
+
+  vaults-max-amount:
+    slot: 12
+    material: CHEST
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Limit skrytek</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Maksymalna liczba skrytek,"
+      - " {letters}wliczając te kupione."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Limit{letters_black}: %vaults_vaults_max_amount%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_max_amount_default%"
+      - ""
+      - "%vaults_vaults_max_amount_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.max-amount"
+
+  vaults-default-rows:
+    slot: 14
+    material: LADDER
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Domyślne rzędy</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Ile rzędów (od 1 do 6) ma"
+      - " {letters}skrytka domyślnie."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Rzędy{letters_black}: %vaults_vaults_default_rows%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_default_rows_default%"
+      - ""
+      - "%vaults_vaults_default_rows_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.default-rows"
+
+  vaults-toolbar:
+    slot: 15
+    material: SPYGLASS
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Pasek skrytki</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Rząd przycisków pod każdą"
+      - " {letters}skrytką: poprzednia, następna, lista,"
+      - " {letters}szukanie i zmiana nazwy. Zajmuje"
+      - " {letters}6. rząd; przedmioty przesuwają się wyżej."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Widoczny{letters_black}: %vaults_vaults_toolbar%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_toolbar_default%"
+      - ""
+      - "%vaults_vaults_toolbar_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.toolbar"
+
+  vaults-hidden-slots:
+    slot: 20
+    material: ENDER_CHEST
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Ukryte sloty</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Co dzieje się z przedmiotami, których"
+      - " {letters}mniejsza skrytka już nie pokaże:"
+      - " {letters}ukrywane lub zwracane."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Tryb{letters_black}: %vaults_vaults_hidden_slots%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_hidden_slots_default%"
+      - ""
+      - "%vaults_vaults_hidden_slots_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.hidden-slots"
+
+  vaults-blocked-materials:
+    slot: 21
+    material: BARRIER
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Zablokowane przedmioty</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Przedmioty, których nie można włożyć"
+      - " {letters}do skrytki. Skrzynie shulkera i"
+      - " {letters}paczki z nimi są odrzucane."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Przedmioty{letters_black}: %vaults_vaults_blocked_materials%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_vaults_blocked_materials_default%"
+      - ""
+      - "%vaults_vaults_blocked_materials_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults vaults.blocked-materials"
+
+  history-keep:
+    slot: 23
+    material: CLOCK
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Kopie historii</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Wcześniejsze kopie każdej"
+      - " {letters}skrytki do przywrócenia przez administrację."
+      - " {letters}0 oznacza brak kopii."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Kopie{letters_black}: %vaults_history_keep%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_history_keep_default%"
+      - ""
+      - "%vaults_history_keep_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults history.keep"
+
+  customization-name-max-length:
+    slot: 24
+    material: NAME_TAG
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{primary}:{secondary_light}>Długość nazwy</gradient>"
+    lore:
+      - "{letters_black}Ustawienie skrytek"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Najdłuższa nazwa, jaką gracz może"
+      - " {letters}nadać skrytce, przed rangami."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Długość{letters_black}: %vaults_customization_name_max_length%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %vaults_customization_name_max_length_default%"
+      - ""
+      - "%vaults_customization_name_max_length_click%"
+    actions:
+      - "exyliaplayervaults:setting vaults customization.name-max-length"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Ustawienia</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - "exyliaplayervaults:settings_hub"

@@ -1,0 +1,169 @@
+# Twoje skrytki oraz te, które dodałaby ranga lub zakup. /pv
+#
+# Możesz dowolnie zmieniać wygląd: edycje zostają po aktualizacjach. Wydanie, które
+# musi zmienić układ, podnosi menu-version poniżej; plik zostaje wtedy zastąpiony,
+# a twój poprzedni jest zachowany obok niego.
+#
+# Administracja otwiera ten sam ekran z cudzymi skrytkami przez /pvadmin list.
+#
+# Wartości: %owner_name% %owner_id% %vaults_unlocked% %vaults_max% %vaults_bought% %vaults_rows%
+# Każda skrytka: %vault_number% %vault_name% %vault_icon% %vault_used% %vault_size%
+#                %vault_free% %vault_owner% oraz, w tej na sprzedaż, %vault_price%
+
+menu-version: 3
+
+title: "{primary}&lSKRYTKI {letters_black}» {highlight}%owner_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Brak kolejnych skrytek"
+    lore:
+      - "{letters_black}Wyższa ranga odblokuje więcej."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Pierwsza strona"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ostatnia strona →"
+
+pagination:
+  slots: '10-16,19-25,28-34,37-43'
+
+  item_template:
+    material: "%vault_icon%"
+    name: "{letters}Skrytka {letters_black}▸ <gradient:{primary}:{secondary_light}>%vault_name%</gradient> &8[{success}%vault_used%&8/{warning}%vault_size%&8]"
+    lore:
+      - "{letters_black}Twoja skrytka"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Zajęte{letters_black}: {info}%vault_used%{letters_black}/{info}%vault_size%"
+      - "  {letters_black}· {success}{icon:check} {letters}Wolne{letters_black}: {success}%vault_free%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}otwórz"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}zmień nazwę"
+      - "{primary}{icon:right_click} Shift + PPM {letters_black}· {letters}zmień ikonę"
+    actions:
+      - "left: exyliaplayervaults:open %vault_owner% %vault_number%"
+      - "right: exyliaplayervaults:rename %vault_owner% %vault_number%"
+      - "shift_right: exyliaplayervaults:icon %vault_owner% %vault_number%"
+
+  # Administracja przegląda cudze skrytki: każda zapisana skrytka, z narzędziami administracji.
+  admin_template:
+    material: "%vault_icon%"
+    name: "{letters}Skrytka {letters_black}▸ <gradient:{primary}:{secondary_light}>%vault_name%</gradient> &8[{success}%vault_used%&8/{warning}%vault_size%&8]"
+    lore:
+      - "{letters_black}Skrytka gracza"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:iron} {letters}Zajęte{letters_black}: {info}%vault_used%{letters_black}/{info}%vault_size%"
+      - "  {letters_black}· {success}{icon:check} {letters}Wolne{letters_black}: {success}%vault_free%"
+      - ""
+      - "{primary}{icon:click} LPM {letters_black}· {letters}otwórz"
+      - "{primary}{icon:right_click} PPM {letters_black}· {letters}zmień nazwę"
+      - "{primary}{icon:click} Wyrzuć (Q) {letters_black}· {letters}zmień ikonę"
+      - "{primary}{icon:click} Shift + LPM {letters_black}· {letters}historia"
+      - "{error}{icon:right_click} Shift + PPM {letters_black}· {letters}opróżnij"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - "left: exyliaplayervaults:open %vault_owner% %vault_number%"
+      - "right: exyliaplayervaults:rename %vault_owner% %vault_number%"
+      - "drop: exyliaplayervaults:icon %vault_owner% %vault_number%"
+      - "shift_left: exyliaplayervaults:history %vault_owner% %vault_number%"
+      - "shift_right: exyliaplayervaults:clear %vault_owner% %vault_number%"
+
+  buy_template:
+    material: GOLD_INGOT
+    name: "{letters}Skrytka {letters_black}▸ <gradient:{success}:{success_light}>Kup #%vault_number%</gradient>"
+    lore:
+      - "{letters_black}Nowa skrytka"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Jeszcze jedna skrytka, twoja na stałe."
+      - ""
+      - "{success}✦ Status"
+      - "  {letters_black}· {highlight}{icon:gold} {letters}Cena{letters_black}: {highlight}%vault_price%"
+      - ""
+      - "{success}{icon:click} Kliknij, aby kupić"
+    actions:
+      - "left: exyliaplayervaults:buy"
+
+  locked_template:
+    material: GRAY_DYE
+    name: "{letters}Skrytka {letters_black}▸ <gradient:{warning}:{warning_light}>#%vault_number%</gradient>"
+    lore:
+      - "{letters_black}Zablokowana skrytka"
+      - ""
+      - "{warning}✎ Informacje"
+      - " {letters}Zablokowana."
+      - " {letters}Wyższa ranga ją odblokuje."
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{error}:{error_light}>← Poprzednia</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Strona {letters_black}▸ <gradient:{success}:{success_light}>Następna →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Strona{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  search:
+    slot: 46
+    material: SPYGLASS
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{info}:{info_light}>Szukaj</gradient>"
+    lore:
+      - "{letters_black}Wyszukiwanie w skrytkach"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Sprawdź, w której skrytce jest przedmiot,"
+      - " {letters}według nazwy lub materiału, łącznie"
+      - " {letters}ze skrzyniami shulkera i workami."
+      - ""
+      - "{info}{icon:click} Kliknij, aby wyszukać"
+    actions:
+      - "exyliaplayervaults:search %owner_id%"
+
+  header:
+    slot: 49
+    material: "playerhead-%owner_name%"
+    name: "<gradient:{info}:{info_light}>%owner_name%</gradient>"
+    lore:
+      - "{letters_black}Twoje skrytki"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Skrytka jest otwarta tylko w jednym"
+      - " {letters}miejscu naraz i zapisuje się"
+      - " {letters}w chwili jej zamknięcia."
+      - ""
+      - "{info}✦ Status"
+      - "  {letters_black}· {info}{icon:key} {letters}Odblokowane{letters_black}: {info}%vaults_unlocked%{letters_black}/{info}%vaults_max%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Kupione{letters_black}: {info}%vaults_bought%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Rzędy{letters_black}: {info}%vaults_rows%"
