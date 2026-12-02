@@ -1,0 +1,136 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Dove e quando si può aprire un vault. Tutto il resto è in config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Accesso"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: IRON_DOOR
+    name: "<gradient:{primary}:{secondary_light}>Accesso</gradient>"
+    lore:
+      - "{letters_black}Impostazioni di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Dove e quando si può aprire"
+      - " {letters}un vault, e l'ender chest."
+
+  restrictions-open-cooldown:
+    slot: 11
+    material: CLOCK
+    name: "{letters}Accesso {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown apertura</gradient>"
+    lore:
+      - "{letters_black}Impostazione di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Attesa di un giocatore tra"
+      - " {letters}due aperture di vault. 0 = off."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %access_restrictions_open_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %access_restrictions_open_cooldown_default%"
+      - ""
+      - "%access_restrictions_open_cooldown_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.open-cooldown"
+
+  restrictions-block-in-combat:
+    slot: 12
+    material: IRON_SWORD
+    name: "{letters}Accesso {letters_black}▸ <gradient:{primary}:{secondary_light}>Blocca in combattimento</gradient>"
+    lore:
+      - "{letters_black}Impostazione di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Impedisce di aprire un vault"
+      - " {letters}durante il combattimento."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:kills} {letters}Bloccato{letters_black}: %access_restrictions_block_in_combat%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %access_restrictions_block_in_combat_default%"
+      - ""
+      - "%access_restrictions_block_in_combat_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.block-in-combat"
+
+  restrictions-disabled-worlds:
+    slot: 13
+    material: GRASS_BLOCK
+    name: "{letters}Accesso {letters_black}▸ <gradient:{primary}:{secondary_light}>Mondi disattivati</gradient>"
+    lore:
+      - "{letters_black}Impostazione di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Mondi in cui non si possono"
+      - " {letters}aprire i vault, per nome."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Mondi{letters_black}: %access_restrictions_disabled_worlds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %access_restrictions_disabled_worlds_default%"
+      - ""
+      - "%access_restrictions_disabled_worlds_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.disabled-worlds"
+
+  restrictions-disabled-game-modes:
+    slot: 14
+    material: COMPASS
+    name: "{letters}Accesso {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità disattivate</gradient>"
+    lore:
+      - "{letters_black}Impostazione di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Modalità di gioco in cui non si"
+      - " {letters}possono aprire i vault, es. SPECTATOR."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Modalità{letters_black}: %access_restrictions_disabled_game_modes%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %access_restrictions_disabled_game_modes_default%"
+      - ""
+      - "%access_restrictions_disabled_game_modes_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.disabled-game-modes"
+
+  replace-ender-chests:
+    slot: 15
+    material: ENDER_CHEST
+    name: "{letters}Accesso {letters_black}▸ <gradient:{primary}:{secondary_light}>Sostituisci ender chest</gradient>"
+    lore:
+      - "{letters_black}Impostazione di accesso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Apre l'elenco dei vault al posto"
+      - " {letters}dell'ender chest del giocatore."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Sostituite{letters_black}: %access_replace_ender_chests%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %access_replace_ender_chests_default%"
+      - ""
+      - "%access_replace_ender_chests_click%"
+    actions:
+      - "exyliaplayervaults:setting access replace-ender-chests"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Impostazioni</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - "exyliaplayervaults:settings_hub"

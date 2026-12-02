@@ -1,0 +1,38 @@
+# Parole della schermata dell'elenco dei vault (screens/vaults.html), una per ogni t="key" lì presente. I token colore come {info} funzionano
+# qui; mantieni i %placeholder%. Le righe di un tooltip sono divise da <nl>. Le modifiche appaiono sulle schermate aperte entro pochi secondi.
+title: '{highlight}Vault'
+subtitle: '{letters_black}Salvato appena ne chiudi uno · aperto in un solo posto alla volta'
+own:
+  tooltip: '%vault_name%<nl>{letters_black}Usati {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · liberi {success}%vault_free%<nl>{primary}Clic {letters_black}· {letters}apri<nl>{primary}Clic destro {letters_black}· {letters}rinomina<nl>{primary}<key:key.sprint> + clic {letters_black}· {letters}cambia icona'
+admin:
+  tooltip: '%vault_name%<nl>{letters_black}Usati {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · liberi {success}%vault_free%<nl>{primary}Clic {letters_black}· {letters}apri<nl>{primary}Clic destro {letters_black}· {letters}rinomina<nl>{primary}<key:key.sprint> + clic {letters_black}· {letters}cronologia'
+  icon: 'Icona'
+  clear: 'Svuota'
+buy:
+  name: '{success}Acquista #%vault_number%'
+  tooltip: '{success}Acquista vault #%vault_number%<nl>{letters_black}Un vault in più, tuo per sempre.<nl>{letters_black}Prezzo {highlight}%vault_price%<nl>{success}Clic {letters_black}· {letters}acquista'
+locked:
+  name: '{muted}Bloccato'
+  tooltip: '{warning}Vault #%vault_number%<nl>{letters_black}Un grado superiore lo sblocca.'
+empty:
+  title: 'Ancora nessun vault'
+  hint: 'Un grado superiore ne sblocca altri'
+foot: '{letters_black}Passa sopra un vault per vedere cosa fa ogni clic'
+owner: '{letters_black}Proprietario del vault'
+unlocked: '{letters}Sbloccati'
+bought: '{letters}Acquistati'
+rows: '{letters}Righe ciascuno'
+search:
+  hint: '{letters_black}Quale vault contiene un oggetto?'
+  button: 'Cerca'
+nav:
+  vaults: 'Vault'
+keys: '{highlight}Clic {letters_black}apri   {highlight}Destro {letters_black}rinomina   {highlight}<key:key.sprint> {letters_black}icona'
+keys_staff: '{highlight}Clic {letters_black}apri   {highlight}Destro {letters_black}rinomina   {highlight}<key:key.sprint> {letters_black}cronologia'
+found:
+  title: '{highlight}Ricerca'
+  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
+  back: '‹ Vault'
+  holds: '{letters_black}Contiene {info}%vault_amount%'
+  go: '{info}Apri »'
+  empty: 'Nessun vault lo contiene'

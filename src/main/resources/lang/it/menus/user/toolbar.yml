@@ -1,0 +1,100 @@
+# La riga di pulsanti sotto un forziere, mostrata quando vaults.toolbar è attivo in config.yml.
+#
+# A tua disposizione: le modifiche vengono mantenute dopo gli aggiornamenti.
+#
+# Ogni pulsante occupa una colonna della riga (slot da 0 a 8); le colonne senza
+# pulsante mostrano il riempimento. I pulsanti sono normali oggetti più azioni in
+# stile menu (left:, right:, shift_left:...). Un clic chiude prima il forziere, a meno che
+# tutte le azioni di quel clic non aprano solo un altro forziere: in quel caso la finestra viene sostituita.
+# "previous" e "next" mostrano l'oggetto attenuato quando in quella direzione non c'è nessun forziere.
+#
+# Valori: %vault_owner% %vault_number% %vault_name% %previous_number%
+#         %next_number% %vaults_unlocked%
+
+menu-version: 1
+
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  hide_tooltip: true
+
+buttons:
+  search:
+    slot: 1
+    material: SPYGLASS
+    name: "{letters}Forzieri {letters_black}▸ <gradient:{info}:{info_light}>Cerca</gradient>"
+    lore:
+      - "{letters_black}Ricerca forzieri"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Trova quale forziere contiene un oggetto,"
+      - " {letters}shulker box e bundle inclusi."
+      - ""
+      - "{info}{icon:click} Clicca per cercare"
+      - "{letters_black}Prima chiude questo forziere."
+    actions:
+      - "exyliaplayervaults:search %vault_owner%"
+
+  previous:
+    slot: 3
+    sound: "minecraft:item.book.page_turn|1.0|1.0"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+    name: "{letters}Forziere {letters_black}▸ <gradient:{info}:{info_light}>← #%previous_number%</gradient>"
+    lore:
+      - "  {letters_black}· {letters}Forziere{letters_black}: {info}%vault_number%{letters_black}/{info}%vaults_unlocked%"
+      - ""
+      - "{info}{icon:click} Clicca per aprire"
+      - "{letters_black}Salva questo forziere, poi lo apre."
+    muted:
+      material: GRAY_DYE
+      name: "{muted}Nessun forziere precedente"
+      lore:
+        - "{letters_black}Questo è il tuo primo forziere."
+    actions:
+      - "exyliaplayervaults:open %vault_owner% %previous_number%"
+
+  list:
+    slot: 4
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0="
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Forzieri</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+      - "{letters_black}Tutti i forzieri che possiedi."
+    actions:
+      - "exyliaplayervaults:list %vault_owner%"
+
+  next:
+    slot: 5
+    sound: "minecraft:item.book.page_turn|1.0|1.0"
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+    name: "{letters}Forziere {letters_black}▸ <gradient:{info}:{info_light}>#%next_number% →</gradient>"
+    lore:
+      - "  {letters_black}· {letters}Forziere{letters_black}: {info}%vault_number%{letters_black}/{info}%vaults_unlocked%"
+      - ""
+      - "{info}{icon:click} Clicca per aprire"
+      - "{letters_black}Salva questo forziere, poi lo apre."
+    muted:
+      material: GRAY_DYE
+      name: "{muted}Nessun forziere successivo"
+      lore:
+        - "{letters_black}Un grado superiore ne sblocca altri."
+    actions:
+      - "exyliaplayervaults:open %vault_owner% %next_number%"
+
+  customize:
+    slot: 7
+    material: NAME_TAG
+    name: "{letters}Forziere {letters_black}▸ <gradient:{primary}:{secondary_light}>%vault_name%</gradient>"
+    lore:
+      - "{letters_black}Aspetto forziere"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Il nome e l'icona che questo forziere"
+      - " {letters}mostra nella tua lista."
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}rinomina"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}cambia icona"
+      - "{letters_black}Prima chiude questo forziere."
+    actions:
+      - "left: exyliaplayervaults:rename %vault_owner% %vault_number%"
+      - "right: exyliaplayervaults:icon %vault_owner% %vault_number%"

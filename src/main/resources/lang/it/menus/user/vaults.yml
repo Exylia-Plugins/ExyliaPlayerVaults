@@ -1,0 +1,169 @@
+# I tuoi vault, e quelli che un grado o un acquisto aggiungerebbero. /pv
+#
+# Da personalizzare a piacere: le modifiche restano dopo gli aggiornamenti. Una release che deve
+# cambiare il layout aumenta menu-version qui sotto; il file viene allora sostituito
+# e il tuo precedente viene conservato accanto.
+#
+# Lo staff apre la stessa schermata sui vault di un giocatore con /pvadmin list.
+#
+# Valori: %owner_name% %owner_id% %vaults_unlocked% %vaults_max% %vaults_bought% %vaults_rows%
+# Ogni vault: %vault_number% %vault_name% %vault_icon% %vault_used% %vault_size%
+#             %vault_free% %vault_owner% e, per quello in vendita, %vault_price%
+
+menu-version: 3
+
+title: "{primary}&lVAULT {letters_black}» {highlight}%owner_name% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun altro vault"
+    lore:
+      - "{letters_black}Un grado superiore ne sblocca di più."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '10-16,19-25,28-34,37-43'
+
+  item_template:
+    material: "%vault_icon%"
+    name: "{letters}Vault {letters_black}▸ <gradient:{primary}:{secondary_light}>%vault_name%</gradient> &8[{success}%vault_used%&8/{warning}%vault_size%&8]"
+    lore:
+      - "{letters_black}Il tuo vault"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Usati{letters_black}: {info}%vault_used%{letters_black}/{info}%vault_size%"
+      - "  {letters_black}· {success}{icon:check} {letters}Liberi{letters_black}: {success}%vault_free%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}apri"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}rinomina"
+      - "{primary}{icon:right_click} Shift + clic destro {letters_black}· {letters}cambia icona"
+    actions:
+      - "left: exyliaplayervaults:open %vault_owner% %vault_number%"
+      - "right: exyliaplayervaults:rename %vault_owner% %vault_number%"
+      - "shift_right: exyliaplayervaults:icon %vault_owner% %vault_number%"
+
+  # Staff che guarda i vault di un altro giocatore: ogni vault salvato, con gli strumenti staff.
+  admin_template:
+    material: "%vault_icon%"
+    name: "{letters}Vault {letters_black}▸ <gradient:{primary}:{secondary_light}>%vault_name%</gradient> &8[{success}%vault_used%&8/{warning}%vault_size%&8]"
+    lore:
+      - "{letters_black}Vault del giocatore"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:iron} {letters}Usati{letters_black}: {info}%vault_used%{letters_black}/{info}%vault_size%"
+      - "  {letters_black}· {success}{icon:check} {letters}Liberi{letters_black}: {success}%vault_free%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}apri"
+      - "{primary}{icon:right_click} Clic destro {letters_black}· {letters}rinomina"
+      - "{primary}{icon:click} Getta (Q) {letters_black}· {letters}cambia icona"
+      - "{primary}{icon:click} Shift + clic sinistro {letters_black}· {letters}cronologia"
+      - "{error}{icon:right_click} Shift + clic destro {letters_black}· {letters}svuota"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "left: exyliaplayervaults:open %vault_owner% %vault_number%"
+      - "right: exyliaplayervaults:rename %vault_owner% %vault_number%"
+      - "drop: exyliaplayervaults:icon %vault_owner% %vault_number%"
+      - "shift_left: exyliaplayervaults:history %vault_owner% %vault_number%"
+      - "shift_right: exyliaplayervaults:clear %vault_owner% %vault_number%"
+
+  buy_template:
+    material: GOLD_INGOT
+    name: "{letters}Vault {letters_black}▸ <gradient:{success}:{success_light}>Acquista #%vault_number%</gradient>"
+    lore:
+      - "{letters_black}Nuovo vault"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Un vault in più, tuo per sempre."
+      - ""
+      - "{success}✦ Stato"
+      - "  {letters_black}· {highlight}{icon:gold} {letters}Prezzo{letters_black}: {highlight}%vault_price%"
+      - ""
+      - "{success}{icon:click} Clicca per acquistare"
+    actions:
+      - "left: exyliaplayervaults:buy"
+
+  locked_template:
+    material: GRAY_DYE
+    name: "{letters}Vault {letters_black}▸ <gradient:{warning}:{warning_light}>#%vault_number%</gradient>"
+    lore:
+      - "{letters_black}Vault bloccato"
+      - ""
+      - "{warning}✎ Informazioni"
+      - " {letters}Bloccato."
+      - " {letters}Un grado superiore lo sblocca."
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  search:
+    slot: 46
+    material: SPYGLASS
+    name: "{letters}Vault {letters_black}▸ <gradient:{info}:{info_light}>Cerca</gradient>"
+    lore:
+      - "{letters_black}Ricerca nei vault"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Trova quale vault contiene un oggetto,"
+      - " {letters}per nome o materiale, shulker"
+      - " {letters}box e bundle inclusi."
+      - ""
+      - "{info}{icon:click} Clicca per cercare"
+    actions:
+      - "exyliaplayervaults:search %owner_id%"
+
+  header:
+    slot: 49
+    material: "playerhead-%owner_name%"
+    name: "<gradient:{info}:{info_light}>%owner_name%</gradient>"
+    lore:
+      - "{letters_black}I tuoi vault"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Un vault si apre in un solo posto"
+      - " {letters}alla volta e viene salvato"
+      - " {letters}appena lo chiudi."
+      - ""
+      - "{info}✦ Stato"
+      - "  {letters_black}· {info}{icon:key} {letters}Sbloccati{letters_black}: {info}%vaults_unlocked%{letters_black}/{info}%vaults_max%"
+      - "  {letters_black}· {info}{icon:gold} {letters}Acquistati{letters_black}: {info}%vaults_bought%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Righe{letters_black}: {info}%vaults_rows%"

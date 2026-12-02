@@ -1,0 +1,98 @@
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Copie precedenti di un deposito, dalla più recente. /pvadmin history <player> <number>
+#
+# Valori: %owner_name% %vault_number% %history_size%
+# Ogni copia: %snapshot_id% %snapshot_date% %snapshot_when% %snapshot_cause%
+#            %snapshot_actor% %snapshot_used%
+
+title: "{primary}&lCRONOLOGIA {letters_black}» {highlight}%owner_name% #%vault_number% {muted}%current_page%/%total_pages%"
+size: 54
+type: PAGINATION
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+  pagination:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "{muted}Nessun'altra copia"
+    lore:
+      - "{letters_black}Una copia viene salvata a ogni modifica."
+    hide_tooltip: false
+  custom:
+    page_first:
+      slots: '48'
+      material: GRAY_DYE
+      name: "{muted}← Prima pagina"
+    page_last:
+      slots: '50'
+      material: GRAY_DYE
+      name: "{muted}Ultima pagina →"
+
+pagination:
+  slots: '0-35'
+
+  item_template:
+    material: CHEST
+    name: "{letters}Copia {letters_black}▸ <gradient:{primary}:{secondary_light}>%snapshot_when%</gradient> &8[{info}%snapshot_used%&8]"
+    lore:
+      - "{letters_black}Copia del deposito"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa conteneva il deposito prima di"
+      - " {highlight}%snapshot_cause% {letters}da {highlight}%snapshot_actor%{letters}."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Data{letters_black}: {info}%snapshot_date%"
+      - "  {letters_black}· {info}{icon:iron} {letters}Stack{letters_black}: {info}%snapshot_used%"
+      - ""
+      - "{primary}{icon:click} Clic sinistro {letters_black}· {letters}guarda dentro"
+      - "{error}{icon:right_click} Shift + clic destro {letters_black}· {letters}ripristina questa copia"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - "left: exyliaplayervaults:snapshot_view %snapshot_id%"
+      - "shift_right: exyliaplayervaults:snapshot_restore %snapshot_id%"
+
+  navigation:
+    previous:
+      slot: 48
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGExZDU1YjNmOTg5NDEwYTM0NzUyNjUwZTI0OGM5YjZjMTc4M2E3ZWMyYWEzZmQ3Nzg3YmRjNGQwZTYzN2QzOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{error}:{error_light}>← Precedente</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "previous_page"
+    next:
+      slot: 50
+      sound: "minecraft:item.book.page_turn|1.0|1.0"
+      material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmE4N2UzZDk2ZTFjZmViOWNjZmIzYmE1M2EyMTdmYWY1MjQ5ZTI4NTUzM2IyNzFhMmZiMjg0YzMwZGJkOTgyOSJ9fX0="
+      name: "{letters}Pagina {letters_black}▸ <gradient:{success}:{success_light}>Successiva →</gradient>"
+      lore:
+        - "  {letters_black}· {letters}Pagina{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
+      actions:
+        - "next_page"
+
+items:
+  header:
+    slot: 49
+    material: BARREL
+    name: "<gradient:{primary}:{secondary_light}>Deposito #%vault_number%</gradient>"
+    lore:
+      - "{letters_black}Cronologia del deposito"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ripristinare una copia salva il"
+      - " {letters}contenuto attuale come nuova copia."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {highlight}{icon:tag} {letters}Proprietario{letters_black}: {highlight}%owner_name%"
+      - "  {letters_black}· {info}{icon:book} {letters}Copie{letters_black}: {info}%history_size%"
