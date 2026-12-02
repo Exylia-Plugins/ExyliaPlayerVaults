@@ -168,7 +168,7 @@ public record VaultMessages(
                 "%count% empty vault(s) in the source were ignored.",
                 "Stacks past the rows a player's vault has here are handed back through the rewards queue when they open it; nothing is deleted.",
                 "%count% vault(s) are numbered above the largest allowed here (%max%); raise vaults.max-amount so their owners can open them.",
-                "AxVaults keeps its vaults in an H2 file (its default), which cannot be read from here. Nothing was imported.",
+                "AxVaults' H2 file could not be opened, so nothing was imported. Stop AxVaults first; a file written by an H2 older than 2.2 cannot be read (switch AxVaults to SQLite and restart it once). Reason: %error%",
                 "%folder%: old PlayerVaults storage. PlayerVaultsX converts it into newvaults/ the first time it starts; start it once and import again.",
                 "AxVaults database: %type%.");
     }

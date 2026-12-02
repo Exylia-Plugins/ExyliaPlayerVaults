@@ -67,6 +67,6 @@ import-skip-failed: '%player%, kasa %number%: veritabanı yanıt vermedi, dışa
 import-note-empty: 'Kaynaktaki %count% boş kasa yok sayıldı.'
 import-note-overflow: 'Buradaki kasanın satırlarını aşan yığınlar, sahibi kasayı açınca ödül kuyruğu üzerinden geri verilir; hiçbir şey silinmez.'
 import-note-beyond: '%count% kasanın numarası burada izin verilen en büyük değerden (%max%) yüksek; sahiplerinin açabilmesi için vaults.max-amount değerini artırın.'
-import-note-h2: 'AxVaults kasalarını bir H2 dosyasında tutuyor (varsayılan), buradan okunamaz. Hiçbir şey içe aktarılmadı.'
+import-note-h2: 'AxVaults''un H2 dosyası açılamadı, bu yüzden hiçbir şey içe aktarılmadı. Önce AxVaults''u durdur; 2.2''den eski bir H2 ile yazılmış dosya okunamaz (AxVaults''u SQLite''a geçir ve bir kez yeniden başlat). Neden: %error%'
 import-note-legacy: '%folder%: eski PlayerVaults depolaması. PlayerVaultsX bunu ilk açılışta newvaults/ klasörüne dönüştürür; bir kez başlatın ve yeniden içe aktarın.'
 import-note-database: 'AxVaults veritabanı: %type%.'

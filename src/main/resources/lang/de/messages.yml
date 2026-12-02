@@ -67,6 +67,6 @@ import-skip-failed: '%player% Vault %number%: Die Datenbank hat nicht geantworte
 import-note-empty: '%count% leere(r) Vault(s) der Quelle wurden ignoriert.'
 import-note-overflow: 'Stacks über die Reihen des Vaults hier hinaus werden beim Öffnen über die Belohnungswarteschlange zurückgegeben; nichts wird gelöscht.'
 import-note-beyond: '%count% Vault(s) haben eine höhere Nummer als hier erlaubt (%max%); erhöhe vaults.max-amount, damit ihre Besitzer sie öffnen können.'
-import-note-h2: 'AxVaults speichert seine Vaults in einer H2-Datei (Standard), die hier nicht gelesen werden kann. Es wurde nichts importiert.'
+import-note-h2: 'Die H2-Datei von AxVaults ließ sich nicht öffnen, daher wurde nichts importiert. Stoppe zuerst AxVaults; eine Datei von einem H2 älter als 2.2 ist nicht lesbar (stelle AxVaults auf SQLite um und starte es einmal neu). Grund: %error%'
 import-note-legacy: '%folder%: alter PlayerVaults-Speicher. PlayerVaultsX wandelt ihn beim ersten Start in newvaults/ um; starte es einmal und importiere erneut.'
 import-note-database: 'AxVaults-Datenbank: %type%.'

@@ -67,6 +67,6 @@ import-skip-failed: '%player%, skrytka %number%: baza danych nie odpowiedziała,
 import-note-empty: 'Pominięto %count% pustych skrytek ze źródła.'
 import-note-overflow: 'Stosy ponad rzędami skrytki tutaj wracają przez kolejkę nagród, gdy właściciel ją otworzy; nic nie jest usuwane.'
 import-note-beyond: '%count% skrytek ma numer wyższy niż dozwolony tutaj (%max%); zwiększ vaults.max-amount, aby ich właściciele mogli je otworzyć.'
-import-note-h2: 'AxVaults trzyma skrytki w pliku H2 (domyślnie), którego nie da się stąd odczytać. Nic nie zaimportowano.'
+import-note-h2: 'Nie udało się otworzyć pliku H2 AxVaults, więc nic nie zaimportowano. Najpierw zatrzymaj AxVaults; pliku zapisanego przez H2 starsze niż 2.2 nie da się odczytać (przełącz AxVaults na SQLite i uruchom go ponownie raz). Powód: %error%'
 import-note-legacy: '%folder%: stary magazyn PlayerVaults. PlayerVaultsX zamienia go na newvaults/ przy pierwszym uruchomieniu; uruchom go raz i zaimportuj ponownie.'
 import-note-database: 'Baza danych AxVaults: %type%.'

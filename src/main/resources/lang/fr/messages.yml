@@ -67,6 +67,6 @@ import-skip-failed: '%player%, coffre %number% : la base de données n''a pas r�
 import-note-empty: '%count% coffre(s) vide(s) de la source ont été ignorés.'
 import-note-overflow: 'Les stacks au-delà des rangées du coffre ici sont rendus par la file de récompenses quand le joueur l''ouvre ; rien n''est supprimé.'
 import-note-beyond: '%count% coffre(s) ont un numéro supérieur au maximum autorisé ici (%max%) ; augmentez vaults.max-amount pour que leurs propriétaires puissent les ouvrir.'
-import-note-h2: 'AxVaults garde ses coffres dans un fichier H2 (sa valeur par défaut), illisible d''ici. Rien n''a été importé.'
+import-note-h2: 'Le fichier H2 d''AxVaults n''a pas pu être ouvert, rien n''a donc été importé. Arrête d''abord AxVaults ; un fichier écrit par un H2 antérieur à 2.2 est illisible (passe AxVaults en SQLite et redémarre-le une fois). Raison : %error%'
 import-note-legacy: '%folder% : ancien stockage de PlayerVaults. PlayerVaultsX le convertit en newvaults/ à son premier démarrage ; lancez-le une fois puis réimportez.'
 import-note-database: 'Base de données d''AxVaults : %type%.'

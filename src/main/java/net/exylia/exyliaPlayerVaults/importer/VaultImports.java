@@ -115,9 +115,15 @@ public final class VaultImports {
                 }
             }
             default -> {
-                // H2 is AxVaults' default, and ForeignDatabase opens only SQLite and MySQL.
-                return ImportPlan.builder().note(fill(VaultMessages.get().importNoteDatabase(), "%type%", type))
-                        .note(VaultMessages.get().importNoteH2()).build();
+                // H2 is AxVaults' default: jdbc:h2:./plugins/AxVaults/data;mode=MySQL, no user.
+                try (ForeignDatabase db = ForeignDatabase.h2(context.require("data.mv.db"))) {
+                    rows = db.rows(table(db));
+                } catch (java.sql.SQLException unreadable) {
+                    // Still locked by a running AxVaults, or written by an H2 older than the server's driver.
+                    return ImportPlan.builder().note(fill(VaultMessages.get().importNoteDatabase(), "%type%", type))
+                            .note(fill(VaultMessages.get().importNoteH2(), "%error%", String.valueOf(unreadable.getMessage())))
+                            .build();
+                }
             }
         }
         return plan(core, AxVaultsScan.scan(rows), List.of(fill(VaultMessages.get().importNoteDatabase(), "%type%", type)));

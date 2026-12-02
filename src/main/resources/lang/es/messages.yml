@@ -67,6 +67,6 @@ import-skip-failed: '%player%, baúl %number%: la base de datos no respondió, s
 import-note-empty: 'Se ignoraron %count% baúl(es) vacío(s) del origen.'
 import-note-overflow: 'Los stacks que pasen de las filas del baúl aquí se devuelven por la cola de recompensas cuando su dueño lo abre; no se borra nada.'
 import-note-beyond: '%count% baúl(es) tienen un número mayor que el máximo permitido aquí (%max%); sube vaults.max-amount para que sus dueños puedan abrirlos.'
-import-note-h2: 'AxVaults guarda sus baúles en un archivo H2 (su valor por defecto), que no se puede leer desde aquí. No se importó nada.'
+import-note-h2: 'No se pudo abrir el archivo H2 de AxVaults, así que no se importó nada. Detén AxVaults primero; un archivo de un H2 anterior a 2.2 no se puede leer (cambia AxVaults a SQLite y reinícialo una vez). Motivo: %error%'
 import-note-legacy: '%folder%: almacenamiento antiguo de PlayerVaults. PlayerVaultsX lo convierte a newvaults/ la primera vez que arranca; arráncalo una vez e importa de nuevo.'
 import-note-database: 'Base de datos de AxVaults: %type%.'

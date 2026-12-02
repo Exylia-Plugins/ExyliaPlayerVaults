@@ -67,6 +67,6 @@ import-skip-failed: '%player%, baule %number%: il database non ha risposto, escl
 import-note-empty: 'Sono stati ignorati %count% baule/i vuoto/i della sorgente.'
 import-note-overflow: 'Gli stack oltre le righe del baule qui vengono restituiti tramite la coda dei premi quando il proprietario lo apre; non viene eliminato nulla.'
 import-note-beyond: '%count% baule/i hanno un numero superiore al massimo consentito qui (%max%); aumenta vaults.max-amount perché i proprietari possano aprirli.'
-import-note-h2: 'AxVaults conserva i suoi bauli in un file H2 (il suo valore predefinito), che non si può leggere da qui. Non è stato importato nulla.'
+import-note-h2: 'Impossibile aprire il file H2 di AxVaults, quindi non è stato importato nulla. Ferma prima AxVaults; un file scritto da un H2 precedente alla 2.2 non è leggibile (passa AxVaults a SQLite e riavvialo una volta). Motivo: %error%'
 import-note-legacy: '%folder%: vecchio archivio di PlayerVaults. PlayerVaultsX lo converte in newvaults/ al primo avvio; avvialo una volta e importa di nuovo.'
 import-note-database: 'Database di AxVaults: %type%.'
