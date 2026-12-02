@@ -86,3 +86,19 @@ items:
     - '{primary}{icon:click} Klicken {letters_black}· {letters}Einstellungen öffnen'
     actions:
     - exyliaplayervaults:settings
+
+  migration:
+    slot: 46
+    material: HOPPER
+    name: "{letters}Vaults {letters_black}▸ <gradient:{info}:{info_light}>Migration</gradient>"
+    lore:
+    - "{letters_black}Import"
+    - ""
+    - "{info}✎ Information"
+    - " {letters}Hole Vaults von PlayerVaultsX"
+    - " {letters}oder AxVaults herüber."
+    - ""
+    - "{info}{icon:click} Klicken {letters_black}· {letters}Migration öffnen"
+    - "{letters_black}Zeigt zuerst eine Vorschau."
+    actions:
+    - "exyliaplayervaults:migration"

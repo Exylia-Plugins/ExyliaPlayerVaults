@@ -99,3 +99,19 @@ items:
       - "{primary}{icon:click} Kliknij {letters_black}· {letters}Otwórz ustawienia"
     actions:
       - "exyliaplayervaults:settings"
+
+  migration:
+    slot: 46
+    material: HOPPER
+    name: "{letters}Skrytki {letters_black}▸ <gradient:{info}:{info_light}>Migracja</gradient>"
+    lore:
+      - "{letters_black}Import"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Przenieś skrytki z PlayerVaultsX"
+      - " {letters}lub AxVaults."
+      - ""
+      - "{info}{icon:click} Kliknij {letters_black}· {letters}Otwórz migrację"
+      - "{letters_black}Najpierw pokazuje podgląd."
+    actions:
+      - "exyliaplayervaults:migration"

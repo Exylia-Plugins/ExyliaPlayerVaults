@@ -772,7 +772,9 @@ public final class VaultsManager {
         /** Somebody has it open; it was asked to close, so trying again shortly works. */
         IN_USE,
         /** The database did not answer, or another server wrote it at the same moment; nothing changed. */
-        FAILED
+        FAILED,
+        /** An import found items in the vault; nothing changed. */
+        OCCUPIED
     }
 
     /**
@@ -787,17 +789,35 @@ public final class VaultsManager {
      * @param actorName who asked, for the history
      */
     public CompletableFuture<Replaced> replace(UUID owner, int number, ItemStack[] contents, String cause, String actorName) {
+        return replace(owner, number, contents, cause, actorName, false);
+    }
+
+    /**
+     * Puts an import's stacks into a vault that holds nothing, and never into
+     * one that holds something.
+     *
+     * <p>Unlike {@link #replace} it does not ask an open vault to close: a vault
+     * open here or anywhere is left alone and reported {@link Replaced#IN_USE}.
+     * Items found under the lock report {@link Replaced#OCCUPIED}.
+     */
+    public CompletableFuture<Replaced> fillEmpty(UUID owner, int number, ItemStack[] contents, String actorName) {
+        return replace(owner, number, contents, "import", actorName, true);
+    }
+
+    private CompletableFuture<Replaced> replace(UUID owner, int number, ItemStack[] contents, String cause,
+                                                String actorName, boolean onlyIfEmpty) {
         String key = VaultEntity.id(owner, number);
         VaultHolder held = windows.get(key);
         if (held != null) {
-            takeOver(held);
+            if (!onlyIfEmpty) takeOver(held);
             return CompletableFuture.completedFuture(Replaced.IN_USE);
         }
         if (opening.containsKey(key)) return CompletableFuture.completedFuture(Replaced.IN_USE);
 
         return locks.hold(key, () -> repo.findFresh(key).thenCompose(found -> {
             ItemStack[] before = found.map(VaultEntity::contents).orElse(new ItemStack[0]);
-            if (found.isEmpty() && VaultEntity.count(contents) == 0) return CompletableFuture.completedFuture(true);
+            if (onlyIfEmpty && VaultEntity.count(before) > 0) return CompletableFuture.completedFuture(Replaced.OCCUPIED);
+            if (found.isEmpty() && VaultEntity.count(contents) == 0) return CompletableFuture.completedFuture(Replaced.DONE);
             VaultEntity row = new VaultEntity(owner, number, contents, ThreadLocalRandom.current().nextLong());
             CompletableFuture<Boolean> wrote = found.isPresent()
                     ? repo.updateIf(row, "version", found.get().version())
@@ -805,14 +825,14 @@ public final class VaultsManager {
                             .thenApply(now -> now.map(stored -> Objects.equals(stored.version(), row.version())).orElse(false));
             return wrote.thenApply(landed -> {
                 if (landed && VaultEntity.count(before) > 0) core.getHistory().capture(key, before, cause, actorName);
-                return landed;
+                return landed ? Replaced.DONE : Replaced.FAILED;
             });
         })).thenApply(done -> {
             if (done.isEmpty()) {
-                publishTakeOver(key);
+                if (!onlyIfEmpty) publishTakeOver(key);
                 return Replaced.IN_USE;
             }
-            return done.get() ? Replaced.DONE : Replaced.FAILED;
+            return done.get();
         }).exceptionally(failure -> {
             core.getDebug().error("Could not replace the vault " + key, failure);
             return Replaced.FAILED;

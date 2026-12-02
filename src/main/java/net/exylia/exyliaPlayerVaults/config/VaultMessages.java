@@ -81,7 +81,27 @@ public record VaultMessages(
         String restored,
         String historyEmpty,
         String snapshotMissing,
-        String reloaded) {
+        String reloaded,
+
+        @Comment("")
+        @Comment("Importing from PlayerVaultsX and AxVaults. %player%, %number%, %detail%, %file%, %size%, %max%, %count% fill in.")
+        List<String> importPvxAbout,
+        List<String> importAxAbout,
+        String importLabelVaults,
+        String importLabelPlayers,
+        String importLabelStacks,
+        String importSkipOccupied,
+        String importSkipUnreadable,
+        String importSkipTooBig,
+        String importSkipFile,
+        String importSkipInUse,
+        String importSkipFailed,
+        String importNoteEmpty,
+        String importNoteOverflow,
+        String importNoteBeyond,
+        String importNoteH2,
+        String importNoteLegacy,
+        String importNoteDatabase) {
 
     public VaultMessages() {
         this("{primary}&lVAULTS {letters_black}•<reset>",
@@ -125,6 +145,7 @@ public record VaultMessages(
                         " {letters_black}▎ {highlight}/pvadmin edit <player> <number>",
                         " {letters_black}▎ {highlight}/pvadmin history <player> <number>",
                         " {letters_black}▎ {highlight}/pvadmin clear <player> <number>",
+                        " {letters_black}▎ {highlight}/pvadmin import <source>",
                         " {letters_black}▎ {highlight}/pvadmin reload"),
                 "{error}Empty vault %number% of %player%?",
                 "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {letters}Vault {highlight}%number% {letters}of {highlight}%player% {letters}was emptied. {letters_black}Its contents are in its history.",
@@ -132,7 +153,24 @@ public record VaultMessages(
                 "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {letters}Vault {highlight}%number% {letters}of {highlight}%player% {letters}is back as it was {highlight}%when%{letters}.",
                 "[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}Vault {highlight}%number% {error}of {highlight}%player% {error}has no history yet.",
                 "[sound:ENTITY_VILLAGER_NO|1.0|1.0]%prefix% {error}That copy is no longer in the history.",
-                "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Configuration, messages and menus reloaded.");
+                "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|1.0|1.2]%prefix% {success}Configuration, messages and menus reloaded.",
+                List.of("Every player's vaults, item for item.", "Vaults that hold items here are kept."),
+                List.of("Vaults, numbers and icons from its database.", "Vaults that hold items here are kept."),
+                "Vaults",
+                "Players",
+                "Stacks",
+                "%player% vault %number%: already holds items here, kept as it is.",
+                "%player% vault %number%: %detail%. The whole vault was left out.",
+                "%player% vault %number%: %size% slots, more than the %max% a vault holds here.",
+                "%file%: %detail%.",
+                "%player% vault %number%: open right now, left out. Import again once it is closed.",
+                "%player% vault %number%: the database did not answer, left out. Import again.",
+                "%count% empty vault(s) in the source were ignored.",
+                "Stacks past the rows a player's vault has here are handed back through the rewards queue when they open it; nothing is deleted.",
+                "%count% vault(s) are numbered above the largest allowed here (%max%); raise vaults.max-amount so their owners can open them.",
+                "AxVaults keeps its vaults in an H2 file (its default), which cannot be read from here. Nothing was imported.",
+                "%folder%: old PlayerVaults storage. PlayerVaultsX converts it into newvaults/ the first time it starts; start it once and import again.",
+                "AxVaults database: %type%.");
     }
 
     private static ConfigFile<VaultMessages> file;

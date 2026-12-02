@@ -11,7 +11,11 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.CommandPlaceholder;
+import net.exylia.lib.imports.Imports;
+import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Range;
+import revxrsal.commands.annotation.Single;
+import revxrsal.commands.annotation.Suggest;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
@@ -74,6 +78,14 @@ public class VaultAdminCommand {
     public void clear(Player admin, ExyliaPlayer target, @Range(min = 1) int number) {
         ExyliaPlayerVaults.get().getVaultActions().clear(admin, target.id(), target.name(), number, () -> {
         });
+    }
+
+    /** Brings vaults over from PlayerVaultsX or AxVaults: a preview, then the import. */
+    @Subcommand("import")
+    @CommandPermission(Permissions.ADMIN)
+    public void importFrom(CommandSender sender, @Single @Suggest({"playervaultsx", "axvaults"}) String source,
+                           @Optional @Single @Suggest({"-dry", "-confirm"}) String option) {
+        Imports.of(ExyliaPlayerVaults.get().getPlugin()).command(sender, source, option);
     }
 
     @Subcommand("reload")

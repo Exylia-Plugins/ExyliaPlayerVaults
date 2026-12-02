@@ -172,6 +172,8 @@ public final class ExyliaPlayerVaults {
     /** What has to follow every read of the files. */
     private void applyConfigs() {
         Prefixes.set(plugin, VaultMessages.get().prefix());
+        // Again on every read of the messages: the sources' lines are in the server's language.
+        net.exylia.exyliaPlayerVaults.importer.VaultImports.register(this);
     }
 
     /** Reloads this plugin's files and menus. */

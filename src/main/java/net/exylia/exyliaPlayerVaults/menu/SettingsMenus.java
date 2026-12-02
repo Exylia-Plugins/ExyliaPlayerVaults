@@ -58,6 +58,10 @@ public final class SettingsMenus {
             openHub(ctx.player());
             return ActionResult.success();
         });
+        actions.registerSync("migration", Permissions.ADMIN, (ctx, args) -> {
+            net.exylia.lib.imports.Imports.of(ExyliaPlayerVaults.get().getPlugin()).open(ctx.player());
+            return ActionResult.success();
+        });
         actions.registerSync("settings_hub", Permissions.ADMIN, (ctx, args) -> {
             openHub(ctx.player());
             return ActionResult.success();
