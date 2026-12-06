@@ -14,7 +14,7 @@ Built so a vault can never duplicate an item: not with two windows, not across a
 - **Restrictions**: open cooldown, no vaults in combat, disabled worlds and game modes, blocked materials (also inside shulker boxes and bundles).
 - **Staff tools**: browse anybody's vaults, read only or to edit, online, offline or on another server; empty one; browse its **history** and put an earlier copy back. Every staff action goes to the ExyliaLib audit log (`/exylialib logs`).
 - **Placeholders**: `%playervaults_unlocked%`, `%playervaults_max%`, `%playervaults_bought%`, `%playervaults_rows%`, `%playervaults_next_price%`.
-- **Six languages**: English, Spanish, Portuguese, French, Russian and Turkish, every message and menu editable.
+- **Nine languages**: English, German, Spanish, French, Italian, Polish, Portuguese, Russian and Turkish, every message and menu editable.
 
 ## How it stays dupe-free
 
