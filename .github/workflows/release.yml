@@ -27,25 +27,3 @@ jobs:
           cp "build/libs/ExyliaPlayerVaults-${version}.jar" build/libs/ExyliaPlayerVaults.jar
           gh release create "$GITHUB_REF_NAME" "build/libs/ExyliaPlayerVaults-${version}.jar" build/libs/ExyliaPlayerVaults.jar \
             --title "ExyliaPlayerVaults ${version}" --generate-notes
-
-  # Mirrors the release above to Modrinth; skipped while MODRINTH_TOKEN or the project id is unset.
-  modrinth:
-    needs: release
-    uses: Exylia-Plugins/.github/.github/workflows/modrinth.yml@main
-    with:
-      version: ${{ github.ref_name }}
-      name: ExyliaPlayerVaults
-      project-id: ${{ vars.MODRINTH_PROJECT_ID }}
-      loaders: '["folia","paper","purpur"]'
-      dependencies: '[{"project_id":"G0BDxMIG","dependency_type":"required"}]'
-    secrets: inherit
-
-  # Mirrors the release above to BuiltByBit; skipped while BUILTBYBIT_TOKEN or the resource id is unset.
-  builtbybit:
-    needs: release
-    uses: Exylia-Plugins/.github/.github/workflows/builtbybit.yml@main
-    with:
-      version: ${{ github.ref_name }}
-      name: ExyliaPlayerVaults
-      resource-id: ${{ vars.BBB_RESOURCE_ID }}
-    secrets: inherit
