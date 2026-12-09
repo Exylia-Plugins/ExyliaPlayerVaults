@@ -1,7 +1,6 @@
 package net.exylia.exyliaPlayerVaults;
 
 import net.exylia.exyliaPlayerVaults.action.VaultActions;
-import net.exylia.exyliaPlayerVaults.command.PlayerArguments;
 import net.exylia.exyliaPlayerVaults.command.VaultAdminCommand;
 import net.exylia.exyliaPlayerVaults.command.VaultCommand;
 import net.exylia.exyliaPlayerVaults.config.VaultMessages;
@@ -36,7 +35,7 @@ import net.exylia.lib.util.reward.Rewards;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import revxrsal.commands.bukkit.BukkitLamp;
+import net.exylia.lib.command.lamp.ExyliaLamp;
 
 /**
  * ExyliaPlayerVaults: personal vaults kept in the database, open in exactly
@@ -128,7 +127,10 @@ public final class ExyliaPlayerVaults {
             for (Player online : plugin.getServer().getOnlinePlayers()) access.load(online.getUniqueId());
         });
 
-        var lamp = PlayerArguments.install(BukkitLamp.builder(plugin)).build();
+        var lamp = ExyliaLamp.of(plugin)
+                .ids("import-source", () -> java.util.List.of("playervaultsx", "axvaults"))
+                .ids("import-option", () -> java.util.List.of("-dry", "-confirm"))
+                .build();
         lamp.register(new VaultCommand());
         lamp.register(new VaultAdminCommand());
 

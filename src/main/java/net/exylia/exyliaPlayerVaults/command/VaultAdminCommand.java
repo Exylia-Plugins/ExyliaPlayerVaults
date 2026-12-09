@@ -14,8 +14,7 @@ import revxrsal.commands.annotation.CommandPlaceholder;
 import net.exylia.lib.imports.Imports;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.Range;
-import revxrsal.commands.annotation.Single;
-import revxrsal.commands.annotation.Suggest;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
@@ -83,8 +82,8 @@ public class VaultAdminCommand {
     /** Brings vaults over from PlayerVaultsX or AxVaults: a preview, then the import. */
     @Subcommand("import")
     @CommandPermission(Permissions.ADMIN)
-    public void importFrom(CommandSender sender, @Single @Suggest({"playervaultsx", "axvaults"}) String source,
-                           @Optional @Single @Suggest({"-dry", "-confirm"}) String option) {
+    public void importFrom(CommandSender sender, @Ids("import-source") String source,
+                           @Optional @Ids("import-option") String option) {
         Imports.of(ExyliaPlayerVaults.get().getPlugin()).command(sender, source, option);
     }
 
