@@ -136,6 +136,11 @@ public final class VaultAccess {
      * taken is a vault for free whenever the charge fails.
      */
     public void buy(Player player, Runnable after) {
+        buy(player, after, false);
+    }
+
+    /** As {@link #buy(Player, Runnable)}; {@code held} is a purchase the screen already confirmed by holding its button. */
+    public void buy(Player player, Runnable after, boolean held) {
         VaultSettings.Purchase purchase = VaultSettings.get().purchase();
         if (!purchase.enabled()) {
             core.getMessages().send(player, VaultMessages.get().buyDisabled());
@@ -152,6 +157,10 @@ public final class VaultAccess {
         }
         int bought = purchased(player.getUniqueId());
         Values values = Values.of().put("price", format(price)).put("number", unlocked(player) + 1);
+        if (held) {
+            charge(player, bought, price, values, after);
+            return;
+        }
         core.getMenus().close(player);
         core.getInputs().answered(player, core.getInputs().confirm(player, values.apply(VaultMessages.get().buyPrompt())).open(),
                 yes -> {

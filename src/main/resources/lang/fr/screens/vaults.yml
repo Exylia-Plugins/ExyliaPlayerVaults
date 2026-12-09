@@ -1,38 +1,47 @@
-# Textes de l'écran des coffres (screens/vaults.html), un par t="clé". Les couleurs comme {info} fonctionnent ici ;
-# gardez les %placeholders%. Les lignes d'une infobulle sont séparées par <nl>.
-title: '{highlight}Coffres'
-subtitle: '{letters_black}Sauvegardé à la fermeture · ouvert à un seul endroit à la fois'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Utilisé {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · libre {success}%vault_free%<nl>{primary}Clic {letters_black}· {letters}ouvrir<nl>{primary}Clic droit {letters_black}· {letters}renommer<nl>{primary}<key:key.sprint> + clic {letters_black}· {letters}changer l''icône'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Utilisé {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · libre {success}%vault_free%<nl>{primary}Clic {letters_black}· {letters}ouvrir<nl>{primary}Clic droit {letters_black}· {letters}renommer<nl>{primary}<key:key.sprint> + clic {letters_black}· {letters}historique'
-  icon: 'Icône'
-  clear: 'Vider'
-buy:
-  name: '{success}Acheter #%vault_number%'
-  tooltip: '{success}Acheter le coffre #%vault_number%<nl>{letters_black}Un coffre de plus, à vous pour toujours.<nl>{letters_black}Prix {highlight}%vault_price%<nl>{success}Clic {letters_black}· {letters}acheter'
-locked:
-  name: '{muted}Verrouillé'
-  tooltip: '{warning}Coffre #%vault_number%<nl>{letters_black}Un grade supérieur le débloque.'
-empty:
-  title: 'Aucun coffre pour l''instant'
-  hint: 'Un grade supérieur en débloque plus'
-foot: '{letters_black}Survolez un coffre pour voir ce que fait chaque clic'
-owner: '{letters_black}Propriétaire'
-unlocked: '{letters}Débloqués'
-bought: '{letters}Achetés'
-rows: '{letters}Lignes chacun'
-search:
-  hint: '{letters_black}Quel coffre contient un objet ?'
-  button: 'Rechercher'
+# Mots de l'écran des coffres (screens/vaults.html), un par t="key" là-bas. Les jetons de couleur comme {info} fonctionnent ici ; garde les %placeholders%. Les modifs s'affichent sur les écrans ouverts en quelques secondes.
+hold_keep: 'Continue à tenir…'
+hold_short: 'Maintiens…'
 nav:
   vaults: 'Coffres'
-keys: '{highlight}Clic {letters_black}ouvrir   {highlight}Droit {letters_black}renommer   {highlight}<key:key.sprint> {letters_black}icône'
-keys_staff: '{highlight}Clic {letters_black}ouvrir   {highlight}Droit {letters_black}renommer   {highlight}<key:key.sprint> {letters_black}historique'
+  search: 'Recherche'
+owner: '{letters_black}Coffres de {info}%owner_name%'
+shelf:
+  kicker: 'TES COFFRES'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}débloqués · {highlight}%vaults_bought% {letters_black}achetés · {info}%vaults_rows% {letters_black}lignes chacun'
+tile:
+  buy: '{success}Acheter #%vault_number%'
+  locked: '{muted}Verrouillé'
+empty:
+  title: 'Aucun coffre'
+  hint: 'Un rang supérieur en débloque plus'
+hint:
+  own: '{highlight}Clic {letters_black}choisir · {highlight}Clic droit {letters_black}ouvrir · {highlight}<key:key.sprint> {letters_black}icône · {highlight}A/D {letters_black}pages'
+  staff: '{highlight}Clic {letters_black}choisir · {highlight}Clic droit {letters_black}ouvrir · {highlight}<key:key.sprint> {letters_black}historique · {highlight}A/D {letters_black}pages'
+sheet:
+  open: '⎵ Ouvrir'
+  rename: 'Renommer'
+  icon: 'Icône'
+  history: 'Historique'
+  clear: 'Maintiens Vider'
+  full: 'Plein'
+  empty: 'Vide'
+  stocked: 'Utilisé'
+  used: 'SLOTS UTILISÉS'
+  free: '{letters_black}Slots libres : {success}%vault_free%'
+  for_sale: 'En vente'
+  price: 'PRIX'
+  buy: 'Maintiens ⎵ Acheter'
+  buy_about: '{letters}Un coffre de plus, à toi pour de bon.'
+  buy_hint: 'MAINTIENS POUR PAYER, SANS CONFIRMATION'
+  locked: 'Verrouillé'
+  locked_why: 'Rang supérieur requis'
+  locked_about: '{letters}Un rang supérieur le débloque.'
 found:
-  title: '{highlight}Recherche'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Coffres'
+  kicker: 'QUEL COFFRE LE CONTIENT'
+  hits: '{info}%search_hits% {letters_black}coffres le contiennent'
+  back: 'Coffres'
   holds: '{letters_black}Contient {info}%vault_amount%'
   go: '{info}Ouvrir »'
-  empty: 'Aucun ne le contient'
+  empty: 'Aucun coffre ne l''a'
+  empty_hint: 'Essaie un autre objet'
+  hint: '{highlight}Clic {letters_black}ouvrir · {highlight}A/D {letters_black}pages'

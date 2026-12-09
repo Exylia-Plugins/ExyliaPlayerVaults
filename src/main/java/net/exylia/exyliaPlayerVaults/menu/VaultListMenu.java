@@ -78,6 +78,7 @@ public final class VaultListMenu {
                     : number == unlocked + 1 && price != null ? "buy" : "locked";
             UiEntry.Builder row = UiEntry.of(number)
                     .template(template)
+                    .with("vault_kind", template == null ? "own" : template)
                     .withFormatted("vault_number", number)
                     .withFormatted("vault_owner", owner.toString())
                     .with("vault_name", VaultsManager.displayName(look == null ? null : look.name(), number))

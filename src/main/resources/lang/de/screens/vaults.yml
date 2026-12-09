@@ -1,38 +1,48 @@
-# Words of the vault list screen (screens/vaults.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Lines of a tooltip are split by <nl>. Edits show on open screens within seconds.
-title: '{highlight}Vaults'
-subtitle: '{letters_black}Wird beim Schließen sofort gespeichert · immer nur an einem Ort offen'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Belegt {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · frei {success}%vault_free%<nl>{primary}Klick {letters_black}· {letters}öffnen<nl>{primary}Rechtsklick {letters_black}· {letters}umbenennen<nl>{primary}<key:key.sprint> + Klick {letters_black}· {letters}Icon ändern'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Belegt {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · frei {success}%vault_free%<nl>{primary}Klick {letters_black}· {letters}öffnen<nl>{primary}Rechtsklick {letters_black}· {letters}umbenennen<nl>{primary}<key:key.sprint> + Klick {letters_black}· {letters}Verlauf'
-  icon: 'Icon'
-  clear: 'Leeren'
-buy:
-  name: '{success}#%vault_number% kaufen'
-  tooltip: '{success}Vault #%vault_number% kaufen<nl>{letters_black}Ein weiterer Vault, für immer deiner.<nl>{letters_black}Preis {highlight}%vault_price%<nl>{success}Klick {letters_black}· {letters}kaufen'
-locked:
-  name: '{muted}Gesperrt'
-  tooltip: '{warning}Vault #%vault_number%<nl>{letters_black}Ein höherer Rang schaltet ihn frei.'
-empty:
-  title: 'Noch keine Vaults'
-  hint: 'Ein höherer Rang schaltet mehr frei'
-foot: '{letters_black}Fahre über einen Vault, um zu sehen, was jeder Klick macht'
-owner: '{letters_black}Vault-Besitzer'
-unlocked: '{letters}Freigeschaltet'
-bought: '{letters}Gekauft'
-rows: '{letters}Reihen pro Vault'
-search:
-  hint: '{letters_black}Welcher Vault enthält ein Item?'
-  button: 'Suchen'
+# Wörter des Tresor-Screens (screens/vaults.html), eine pro t="key" dort. Farb-Tokens wie {info} funktionieren hier; die
+# %Platzhalter% bleiben. Änderungen erscheinen innerhalb von Sekunden auf offenen Screens.
+hold_keep: 'Weiter halten…'
+hold_short: 'Halten…'
 nav:
-  vaults: 'Vaults'
-keys: '{highlight}Klick {letters_black}öffnen   {highlight}Rechtsklick {letters_black}umbenennen   {highlight}<key:key.sprint> {letters_black}Icon'
-keys_staff: '{highlight}Klick {letters_black}öffnen   {highlight}Rechtsklick {letters_black}umbenennen   {highlight}<key:key.sprint> {letters_black}Verlauf'
+  vaults: 'Tresore'
+  search: 'Suche'
+owner: '{letters_black}Tresore von {info}%owner_name%'
+shelf:
+  kicker: 'DEINE TRESORE'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}frei · {highlight}%vaults_bought% {letters_black}gekauft · {info}%vaults_rows% {letters_black}Reihen je'
+tile:
+  buy: '{success}Kaufe #%vault_number%'
+  locked: '{muted}Gesperrt'
+empty:
+  title: 'Noch keine Tresore'
+  hint: 'Höherer Rang schaltet mehr frei'
+hint:
+  own: '{highlight}Klick {letters_black}wählen · {highlight}Rechtsklick {letters_black}öffnen · {highlight}<key:key.sprint> {letters_black}Icon · {highlight}A/D {letters_black}Seiten'
+  staff: '{highlight}Klick {letters_black}wählen · {highlight}Rechtsklick {letters_black}öffnen · {highlight}<key:key.sprint> {letters_black}Verlauf · {highlight}A/D {letters_black}Seiten'
+sheet:
+  open: '⎵ Öffnen'
+  rename: 'Umbenennen'
+  icon: 'Icon'
+  history: 'Verlauf'
+  clear: 'Halten Leeren'
+  full: 'Voll'
+  empty: 'Leer'
+  stocked: 'Belegt'
+  used: 'PLÄTZE BELEGT'
+  free: '{letters_black}Freie Plätze: {success}%vault_free%'
+  for_sale: 'Zu kaufen'
+  price: 'PREIS'
+  buy: 'Halten ⎵ Kaufen'
+  buy_about: '{letters}Ein weiterer Tresor, für immer deiner.'
+  buy_hint: 'HALTEN ZUM BEZAHLEN, KEINE RÜCKFRAGE'
+  locked: 'Gesperrt'
+  locked_why: 'Braucht höheren Rang'
+  locked_about: '{letters}Ein höherer Rang schaltet ihn frei.'
 found:
-  title: '{highlight}Suche'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Vaults'
+  kicker: 'WELCHER TRESOR HÄLT ES'
+  hits: '{info}%search_hits% {letters_black}Tresore enthalten es'
+  back: 'Tresore'
   holds: '{letters_black}Enthält {info}%vault_amount%'
   go: '{info}Öffnen »'
   empty: 'Nichts enthält das'
+  empty_hint: 'Probier ein anderes Item'
+  hint: '{highlight}Klick {letters_black}öffnen · {highlight}A/D {letters_black}Seiten'

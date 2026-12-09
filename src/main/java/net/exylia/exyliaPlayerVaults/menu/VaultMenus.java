@@ -2,6 +2,7 @@ package net.exylia.exyliaPlayerVaults.menu;
 
 import net.exylia.exyliaPlayerVaults.ExyliaPlayerVaults;
 import net.exylia.lib.config.Languages;
+import net.exylia.lib.config.BundledFiles;
 import net.exylia.lib.screen.ScreenSet;
 import net.exylia.lib.screen.Screens;
 import net.exylia.lib.ui.Menus;
@@ -58,6 +59,8 @@ public final class VaultMenus {
      * the list opens it with no other code. A file the owner broke keeps the chest menu, and says why.
      */
     private void loadScreens() {
+        // The first screen design kept its look in theme.css, which would restyle every screen of this plugin.
+        BundledFiles.retire(core.getPlugin(), "screens/theme.css");
         ScreenSet screens = Screens.of(core.getPlugin()).files(ExyliaPlayerVaults.class, "screens");
         screens.reload();
         try {

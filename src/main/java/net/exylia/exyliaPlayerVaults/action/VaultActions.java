@@ -23,6 +23,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * The {@code exyliaplayervaults:*} actions the screens bind, and the checks
@@ -69,7 +70,7 @@ public final class VaultActions {
         });
         actions.registerSync("buy", (ctx, args) -> {
             Player player = ctx.player();
-            core.getAccess().buy(player, () -> VaultListMenu.open(player));
+            core.getAccess().buy(player, () -> VaultListMenu.open(player), "hold".equals(args.string(0, "")));
             return ActionResult.success();
         });
         actions.registerSync("list", (ctx, args) -> {
@@ -94,7 +95,8 @@ public final class VaultActions {
                 Player player = ctx.player();
                 String ownerName = name(owner);
                 core.getMenus().close(player);
-                clear(player, owner, ownerName, args.integer(1, 0), () -> VaultListMenu.open(player, owner, ownerName));
+                clear(player, owner, ownerName, args.integer(1, 0), () -> VaultListMenu.open(player, owner, ownerName),
+                        "hold".equals(args.string(2, "")));
             });
             return ActionResult.success();
         });
@@ -220,10 +222,13 @@ public final class VaultActions {
      * @param after runs on the admin's thread once it is answered, done or not
      */
     public void clear(Player admin, UUID owner, String ownerName, int number, Runnable after) {
+        clear(admin, owner, ownerName, number, after, false);
+    }
+
+    /** As {@link #clear(Player, UUID, String, int, Runnable)}; {@code held} skips the question: the screen's hold answered it. */
+    public void clear(Player admin, UUID owner, String ownerName, int number, Runnable after, boolean held) {
         Values values = Values.of().put("number", number).put("player", ownerName);
-        core.getInputs().answered(admin, core.getInputs().confirm(admin, values.apply(VaultMessages.get().clearPrompt()))
-                        .dangerous().open(),
-                yes -> {
+        Consumer<Boolean> answer = yes -> {
                     if (!Boolean.TRUE.equals(yes)) {
                         after.run();
                         return;
@@ -240,8 +245,10 @@ public final class VaultActions {
                                 }
                                 after.run();
                             }));
-                },
-                after);
+        };
+        if (held) answer.accept(true);
+        else core.getInputs().answered(admin, core.getInputs().confirm(admin, values.apply(VaultMessages.get().clearPrompt()))
+                .dangerous().open(), answer, after);
     }
 
     private void reopen(Player player, UUID owner) {

@@ -1,38 +1,48 @@
-# Тексты экрана хранилищ (screens/vaults.html), по одному на каждый t="ключ". Цвета вроде {info} здесь работают;
-# сохраняйте %placeholders%. Строки подсказки разделяются <nl>.
-title: '{highlight}Хранилища'
-subtitle: '{letters_black}Сохраняется при закрытии · открыто только в одном месте'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Занято {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · свободно {success}%vault_free%<nl>{primary}Клик {letters_black}· {letters}открыть<nl>{primary}ПКМ {letters_black}· {letters}переименовать<nl>{primary}<key:key.sprint> + клик {letters_black}· {letters}сменить иконку'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Занято {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · свободно {success}%vault_free%<nl>{primary}Клик {letters_black}· {letters}открыть<nl>{primary}ПКМ {letters_black}· {letters}переименовать<nl>{primary}<key:key.sprint> + клик {letters_black}· {letters}история'
-  icon: 'Иконка'
-  clear: 'Очистить'
-buy:
-  name: '{success}Купить #%vault_number%'
-  tooltip: '{success}Купить хранилище #%vault_number%<nl>{letters_black}Ещё одно хранилище, навсегда ваше.<nl>{letters_black}Цена {highlight}%vault_price%<nl>{success}Клик {letters_black}· {letters}купить'
-locked:
-  name: '{muted}Закрыто'
-  tooltip: '{warning}Хранилище #%vault_number%<nl>{letters_black}Открывается более высоким рангом.'
-empty:
-  title: 'Хранилищ пока нет'
-  hint: 'Более высокий ранг открывает больше'
-foot: '{letters_black}Наведите на хранилище, чтобы увидеть действия кликов'
-owner: '{letters_black}Владелец'
-unlocked: '{letters}Открыто'
-bought: '{letters}Куплено'
-rows: '{letters}Рядов в каждом'
-search:
-  hint: '{letters_black}В каком хранилище предмет?'
-  button: 'Поиск'
+# Слова экрана хранилищ (screens/vaults.html), по одному на t="key". Цветовые токены вроде {info} работают; оставь
+# %placeholders%. Правки видны на открытых экранах в течение нескольких секунд.
+hold_keep: 'Держи…'
+hold_short: 'Держи…'
 nav:
   vaults: 'Хранилища'
-keys: '{highlight}Клик {letters_black}открыть   {highlight}Правый {letters_black}имя   {highlight}<key:key.sprint> {letters_black}значок'
-keys_staff: '{highlight}Клик {letters_black}открыть   {highlight}Правый {letters_black}имя   {highlight}<key:key.sprint> {letters_black}история'
+  search: 'Поиск'
+owner: '{letters_black}Хранилища {info}%owner_name%'
+shelf:
+  kicker: 'ТВОИ ХРАНИЛИЩА'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}открыто · {highlight}%vaults_bought% {letters_black}куплено · {info}%vaults_rows% {letters_black}рядов'
+tile:
+  buy: '{success}Купить №%vault_number%'
+  locked: '{muted}Закрыто'
+empty:
+  title: 'Хранилищ нет'
+  hint: 'Выше ранг — больше хранилищ'
+hint:
+  own: '{highlight}Клик {letters_black}выбор · {highlight}ПКМ {letters_black}открыть · {highlight}<key:key.sprint> {letters_black}иконка · {highlight}A/D {letters_black}страницы'
+  staff: '{highlight}Клик {letters_black}выбор · {highlight}ПКМ {letters_black}открыть · {highlight}<key:key.sprint> {letters_black}история · {highlight}A/D {letters_black}страницы'
+sheet:
+  open: '⎵ Открыть'
+  rename: 'Имя'
+  icon: 'Иконка'
+  history: 'История'
+  clear: 'Держи Очистить'
+  full: 'Полно'
+  empty: 'Пусто'
+  stocked: 'Занято'
+  used: 'ЗАНЯТО СЛОТОВ'
+  free: '{letters_black}Свободно слотов: {success}%vault_free%'
+  for_sale: 'В продаже'
+  price: 'ЦЕНА'
+  buy: 'Держи ⎵ Купить'
+  buy_about: '{letters}Ещё одно хранилище — твоё навсегда.'
+  buy_hint: 'ЗАЖМИ, ЧТОБЫ ОПЛАТИТЬ БЕЗ ВОПРОСОВ'
+  locked: 'Закрыто'
+  locked_why: 'Нужен ранг выше'
+  locked_about: '{letters}Откроется с рангом выше.'
 found:
-  title: '{highlight}Поиск'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Хранилища'
-  holds: '{letters_black}Хранит {info}%vault_amount%'
+  kicker: 'В КАКОМ ХРАНИЛИЩЕ ЛЕЖИТ'
+  hits: '{info}%search_hits% {letters_black}хранилищ с ним'
+  back: 'Хранилища'
+  holds: '{letters_black}Лежит {info}%vault_amount%'
   go: '{info}Открыть »'
   empty: 'Ничего не найдено'
+  empty_hint: 'Попробуй другой предмет'
+  hint: '{highlight}Клик {letters_black}открыть · {highlight}A/D {letters_black}страницы'

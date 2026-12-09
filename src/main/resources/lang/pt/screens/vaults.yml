@@ -1,38 +1,48 @@
-# Textos da tela de baús (screens/vaults.html), um por t="chave". Cores como {info} funcionam aqui; mantenha os
-# %placeholders%. As linhas de uma dica são separadas por <nl>.
-title: '{highlight}Baús'
-subtitle: '{letters_black}Salvo ao fechar · aberto em um só lugar por vez'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Usado {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · livre {success}%vault_free%<nl>{primary}Clique {letters_black}· {letters}abrir<nl>{primary}Clique direito {letters_black}· {letters}renomear<nl>{primary}<key:key.sprint> + clique {letters_black}· {letters}mudar ícone'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Usado {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · livre {success}%vault_free%<nl>{primary}Clique {letters_black}· {letters}abrir<nl>{primary}Clique direito {letters_black}· {letters}renomear<nl>{primary}<key:key.sprint> + clique {letters_black}· {letters}histórico'
-  icon: 'Ícone'
-  clear: 'Esvaziar'
-buy:
-  name: '{success}Comprar #%vault_number%'
-  tooltip: '{success}Comprar baú #%vault_number%<nl>{letters_black}Mais um baú, seu para sempre.<nl>{letters_black}Preço {highlight}%vault_price%<nl>{success}Clique {letters_black}· {letters}comprar'
-locked:
-  name: '{muted}Bloqueado'
-  tooltip: '{warning}Baú #%vault_number%<nl>{letters_black}Um cargo superior o desbloqueia.'
-empty:
-  title: 'Nenhum baú ainda'
-  hint: 'Um cargo superior desbloqueia mais'
-foot: '{letters_black}Passe o cursor num baú para ver o que cada clique faz'
-owner: '{letters_black}Dono dos baús'
-unlocked: '{letters}Desbloqueados'
-bought: '{letters}Comprados'
-rows: '{letters}Linhas cada'
-search:
-  hint: '{letters_black}Qual baú tem um item?'
-  button: 'Buscar'
+# Palabras de la pantalla de cofres (screens/vaults.html), una por t="key" allí. Los tokens de color como {info} funcionan aquí; conserva los
+# %placeholders%. Los cambios se ven en las pantallas abiertas en pocos segundos.
+hold_keep: 'Segue segurando…'
+hold_short: 'Segure…'
 nav:
-  vaults: 'Cofres'
-keys: '{highlight}Clique {letters_black}abrir   {highlight}Direito {letters_black}renomear   {highlight}<key:key.sprint> {letters_black}ícone'
-keys_staff: '{highlight}Clique {letters_black}abrir   {highlight}Direito {letters_black}renomear   {highlight}<key:key.sprint> {letters_black}histórico'
+  vaults: 'Baús'
+  search: 'Buscar'
+owner: '{letters_black}Baús de {info}%owner_name%'
+shelf:
+  kicker: 'SEUS BAÚS'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}liberados · {highlight}%vaults_bought% {letters_black}comprados · {info}%vaults_rows% {letters_black}linhas cada'
+tile:
+  buy: '{success}Comprar #%vault_number%'
+  locked: '{muted}Bloqueado'
+empty:
+  title: 'Sem baús ainda'
+  hint: 'Um rank maior libera mais'
+hint:
+  own: '{highlight}Clique {letters_black}seleciona · {highlight}Botão direito {letters_black}abre · {highlight}<key:key.sprint> {letters_black}ícone · {highlight}A/D {letters_black}páginas'
+  staff: '{highlight}Clique {letters_black}seleciona · {highlight}Botão direito {letters_black}abre · {highlight}<key:key.sprint> {letters_black}histórico · {highlight}A/D {letters_black}páginas'
+sheet:
+  open: '⎵ Abrir'
+  rename: 'Renomear'
+  icon: 'Ícone'
+  history: 'Histórico'
+  clear: 'Segure Esvaziar'
+  full: 'Cheio'
+  empty: 'Vazio'
+  stocked: 'Em uso'
+  used: 'SLOTS USADOS'
+  free: '{letters_black}Slots livres: {success}%vault_free%'
+  for_sale: 'À venda'
+  price: 'PREÇO'
+  buy: 'Segure ⎵ Comprar'
+  buy_about: '{letters}Mais um baú, seu pra sempre.'
+  buy_hint: 'SEGURE PARA PAGAR, SEM PERGUNTAS'
+  locked: 'Bloqueado'
+  locked_why: 'Precisa de um rank maior'
+  locked_about: '{letters}Um rank maior libera.'
 found:
-  title: '{highlight}Busca'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Cofres'
+  kicker: 'QUAL BAÚ GUARDA ISSO'
+  hits: '{info}%search_hits% {letters_black}baús guardam isso'
+  back: 'Baús'
   holds: '{letters_black}Guarda {info}%vault_amount%'
   go: '{info}Abrir »'
-  empty: 'Nenhum guarda isso'
+  empty: 'Nada guarda isso'
+  empty_hint: 'Tente outro item'
+  hint: '{highlight}Clique {letters_black}abre · {highlight}A/D {letters_black}páginas'

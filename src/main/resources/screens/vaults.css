@@ -1,0 +1,46 @@
+/* /pv. ExyliaLib's base theme and its game-UI kit (the c-* and t-* classes) are read before this file; put your own
+   rules in custom.css next to it. This sheet holds only what is the vault screen's own, every class under vl-.
+   Sizes are screen pixels of a 480 by 270 screen; colours are palette variables. Vaults are the player's own things, so
+   they take the primary tone; the one for sale takes success. */
+
+small, b, h1, h2, text, button { flex-direction: row; gap: 3px; align-items: center; }
+small { font-size: 7px; }
+.spacer { flex-grow: 1; }
+.vl-face { width: 12px; height: 12px; }
+.vl-foot { flex-direction: row; align-items: center; height: 10px; }
+.vl-top { flex-direction: row; align-items: center; height: 14px; }
+.vl-wrap { max-width: 136px; white-space: normal; font-size: 6px; }
+
+/* The list: a wall of chests and the sheet */
+.vl-wall { flex-direction: row; gap: 8px; height: 232px; align-items: stretch; }
+.vl-shelf { width: 266px; gap: 4px; }
+.vl-head { flex-direction: row; align-items: center; gap: 6px; height: 12px; }
+.vl-grid { gap: 4px; stagger: 1t; }
+.vl-tile { width: 63px; height: 62px; padding: 5px 0 0 0; gap: 2px; align-items: center; transition: transform 3t ease-out; }
+.vl-tile-icon { width: 20px; height: 20px; }
+.vl-tile-name { font-size: 6px; max-width: 58px; color: var(--letters); }
+.vl-tile-sub { font-size: 6px; }
+.vl-fill { width: 48px; height: 2px; color: var(--info); }
+.vl-tile.buy { background: var(--success)18; }
+.vl-tile.buy:hover { background: var(--success)38; }
+.vl-tile.locked { background: var(--s1); }
+
+.vl-sheet { gap: 4px; height: 232px; }
+.vl-sheet-top { flex-direction: row; align-items: center; gap: 6px; }
+.vl-sheet-icon { width: 36px; height: 36px; align-items: center; justify-content: center; }
+.vl-sheet-name { gap: 3px; }
+.vl-title { max-width: 92px; }
+.vl-pair { flex-direction: row; gap: 4px; }
+.vl-half { width: 67px; padding: 0 2px; }
+
+/* Search */
+.vl-find { gap: 4px; height: 232px; }
+.vl-lens { flex-direction: row; align-items: center; gap: 8px; height: 36px; }
+.vl-lens-icon { width: 32px; height: 32px; align-items: center; justify-content: center; }
+.vl-lens-text { gap: 1px; }
+.vl-query { max-width: 340px; }
+.vl-hits { gap: 4px; stagger: 1t; }
+.vl-hit { width: 210px; transition: transform 3t ease-out; }
+.vl-icon { width: 14px; height: 14px; }
+.vl-name { font-size: 7px; max-width: 120px; }
+.vl-hit-text { gap: 0; }

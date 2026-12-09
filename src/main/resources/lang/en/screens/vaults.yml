@@ -1,38 +1,48 @@
-# Words of the vault list screen (screens/vaults.html), one per t="key" there. Colour tokens such as {info} work
-# here; keep the %placeholders%. Lines of a tooltip are split by <nl>. Edits show on open screens within seconds.
-title: '{highlight}Vaults'
-subtitle: '{letters_black}Saved the moment you close one · open in one place at a time'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Used {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · free {success}%vault_free%<nl>{primary}Click {letters_black}· {letters}open<nl>{primary}Right-click {letters_black}· {letters}rename<nl>{primary}<key:key.sprint> + click {letters_black}· {letters}change icon'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Used {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · free {success}%vault_free%<nl>{primary}Click {letters_black}· {letters}open<nl>{primary}Right-click {letters_black}· {letters}rename<nl>{primary}<key:key.sprint> + click {letters_black}· {letters}history'
-  icon: 'Icon'
-  clear: 'Empty'
-buy:
-  name: '{success}Buy #%vault_number%'
-  tooltip: '{success}Buy vault #%vault_number%<nl>{letters_black}One more vault, yours for good.<nl>{letters_black}Price {highlight}%vault_price%<nl>{success}Click {letters_black}· {letters}buy'
-locked:
-  name: '{muted}Locked'
-  tooltip: '{warning}Vault #%vault_number%<nl>{letters_black}A higher rank unlocks it.'
+# Words of the vault screen (screens/vaults.html), one per t="key" there. Colour tokens such as {info} work here; keep
+# the %placeholders%. Edits show on open screens within seconds.
+hold_keep: 'Keep holding…'
+hold_short: 'Hold…'
+nav:
+  vaults: 'Vaults'
+  search: 'Search'
+owner: '{letters_black}Vaults of {info}%owner_name%'
+shelf:
+  kicker: 'YOUR VAULTS'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}unlocked · {highlight}%vaults_bought% {letters_black}bought · {info}%vaults_rows% {letters_black}rows each'
+tile:
+  buy: '{success}Buy #%vault_number%'
+  locked: '{muted}Locked'
 empty:
   title: 'No vaults yet'
   hint: 'A higher rank unlocks more'
-foot: '{letters_black}Hover a vault to see what each click does'
-owner: '{letters_black}Vault owner'
-unlocked: '{letters}Unlocked'
-bought: '{letters}Bought'
-rows: '{letters}Rows each'
-search:
-  hint: '{letters_black}Which vault holds an item?'
-  button: 'Search'
-nav:
-  vaults: 'Vaults'
-keys: '{highlight}Click {letters_black}open   {highlight}Right {letters_black}rename   {highlight}<key:key.sprint> {letters_black}icon'
-keys_staff: '{highlight}Click {letters_black}open   {highlight}Right {letters_black}rename   {highlight}<key:key.sprint> {letters_black}history'
+hint:
+  own: '{highlight}Click {letters_black}select · {highlight}Right-click {letters_black}open · {highlight}<key:key.sprint> {letters_black}icon · {highlight}A/D {letters_black}pages'
+  staff: '{highlight}Click {letters_black}select · {highlight}Right-click {letters_black}open · {highlight}<key:key.sprint> {letters_black}history · {highlight}A/D {letters_black}pages'
+sheet:
+  open: '⎵ Open'
+  rename: 'Rename'
+  icon: 'Icon'
+  history: 'History'
+  clear: 'Hold Empty'
+  full: 'Full'
+  empty: 'Empty'
+  stocked: 'In use'
+  used: 'SLOTS USED'
+  free: '{letters_black}Free slots: {success}%vault_free%'
+  for_sale: 'For sale'
+  price: 'PRICE'
+  buy: 'Hold ⎵ Buy'
+  buy_about: '{letters}One more vault, yours for good.'
+  buy_hint: 'HOLD TO PAY, NO QUESTIONS ASKED'
+  locked: 'Locked'
+  locked_why: 'Needs a higher rank'
+  locked_about: '{letters}A higher rank unlocks it.'
 found:
-  title: '{highlight}Search'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Vaults'
+  kicker: 'WHICH VAULT HOLDS IT'
+  hits: '{info}%search_hits% {letters_black}vaults hold it'
+  back: 'Vaults'
   holds: '{letters_black}Holds {info}%vault_amount%'
   go: '{info}Open »'
   empty: 'Nothing holds that'
+  empty_hint: 'Try another item'
+  hint: '{highlight}Click {letters_black}open · {highlight}A/D {letters_black}pages'

@@ -1,38 +1,47 @@
-# Kasa ekranının metinleri (screens/vaults.html), her t="anahtar" için bir tane. {info} gibi renkler burada
-# çalışır; %placeholders% olduğu gibi kalsın. Bir ipucunun satırları <nl> ile ayrılır.
-title: '{highlight}Kasalar'
-subtitle: '{letters_black}Kapatınca kaydedilir · aynı anda tek yerde açık'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Dolu {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · boş {success}%vault_free%<nl>{primary}Tıkla {letters_black}· {letters}aç<nl>{primary}Sağ tık {letters_black}· {letters}yeniden adlandır<nl>{primary}<key:key.sprint> + tık {letters_black}· {letters}simgeyi değiştir'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Dolu {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · boş {success}%vault_free%<nl>{primary}Tıkla {letters_black}· {letters}aç<nl>{primary}Sağ tık {letters_black}· {letters}yeniden adlandır<nl>{primary}<key:key.sprint> + tık {letters_black}· {letters}geçmiş'
-  icon: 'Simge'
-  clear: 'Boşalt'
-buy:
-  name: '{success}Satın al #%vault_number%'
-  tooltip: '{success}Kasa #%vault_number% satın al<nl>{letters_black}Bir kasa daha, sonsuza dek senin.<nl>{letters_black}Fiyat {highlight}%vault_price%<nl>{success}Tıkla {letters_black}· {letters}satın al'
-locked:
-  name: '{muted}Kilitli'
-  tooltip: '{warning}Kasa #%vault_number%<nl>{letters_black}Daha yüksek bir rütbe açar.'
-empty:
-  title: 'Henüz kasa yok'
-  hint: 'Daha yüksek bir rütbe daha fazlasını açar'
-foot: '{letters_black}Her tıklamanın ne yaptığını görmek için bir kasanın üstüne gel'
-owner: '{letters_black}Kasa sahibi'
-unlocked: '{letters}Açılan'
-bought: '{letters}Satın alınan'
-rows: '{letters}Her birinde satır'
-search:
-  hint: '{letters_black}Eşya hangi kasada?'
-  button: 'Ara'
+# Vaults ekranının sözcükleri (screens/vaults.html), her biri orada t="key" ile. Renk jetonları ({info} gibi) burada çalışır; %yer tutucuları% koru. Değişiklikler açık ekranlarda birkaç saniye içinde görünür.
+hold_keep: 'Basılı tut…'
+hold_short: 'Basılı tut…'
 nav:
   vaults: 'Kasalar'
-keys: '{highlight}Tık {letters_black}aç   {highlight}Sağ {letters_black}adlandır   {highlight}Koş {letters_black}simge'
-keys_staff: '{highlight}Tık {letters_black}aç   {highlight}Sağ {letters_black}adlandır   {highlight}Koş {letters_black}geçmiş'
+  search: 'Ara'
+owner: '{letters_black}Kasaları: {info}%owner_name%'
+shelf:
+  kicker: 'KASALARIN'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}açık · {highlight}%vaults_bought% {letters_black}satın alındı · {info}%vaults_rows% {letters_black}sıra'
+tile:
+  buy: '{success}Al #%vault_number%'
+  locked: '{muted}Kilitli'
+empty:
+  title: 'Henüz kasa yok'
+  hint: 'Üst rütbe daha fazlasını açar'
+hint:
+  own: '{highlight}Tık {letters_black}seç · {highlight}Sağ tık {letters_black}aç · {highlight}<key:key.sprint> {letters_black}simge · {highlight}A/D {letters_black}sayfa'
+  staff: '{highlight}Tık {letters_black}seç · {highlight}Sağ tık {letters_black}aç · {highlight}<key:key.sprint> {letters_black}geçmiş · {highlight}A/D {letters_black}sayfa'
+sheet:
+  open: '⎵ Aç'
+  rename: 'Adlandır'
+  icon: 'Simge'
+  history: 'Geçmiş'
+  clear: 'Basılı tut: Boşalt'
+  full: 'Dolu'
+  empty: 'Boş'
+  stocked: 'Kullanımda'
+  used: 'DOLU SLOT'
+  free: '{letters_black}Boş slot: {success}%vault_free%'
+  for_sale: 'Satışta'
+  price: 'FİYAT'
+  buy: 'Basılı tut ⎵ Al'
+  buy_about: '{letters}Bir kasa daha, sonsuza dek senin.'
+  buy_hint: 'ÖDEMEK İÇİN BASILI TUT, SORU YOK'
+  locked: 'Kilitli'
+  locked_why: 'Üst rütbe gerekir'
+  locked_about: '{letters}Üst rütbe bunu açar.'
 found:
-  title: '{highlight}Arama'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Kasalar'
+  kicker: 'HANGİ KASADA'
+  hits: '{info}%search_hits% {letters_black}kasada var'
+  back: 'Kasalar'
   holds: '{letters_black}İçinde {info}%vault_amount%'
   go: '{info}Aç »'
   empty: 'Hiçbirinde yok'
+  empty_hint: 'Başka eşya dene'
+  hint: '{highlight}Tık {letters_black}aç · {highlight}A/D {letters_black}sayfa'

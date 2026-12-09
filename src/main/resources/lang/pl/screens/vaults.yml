@@ -1,38 +1,48 @@
-# Słowa ekranu listy skrytek (screens/vaults.html), po jednym dla każdego t="key". Tokeny kolorów, takie jak {info}, działają
-# tutaj; zachowaj %placeholders%. Linie podpowiedzi są dzielone przez <nl>. Zmiany widać na otwartych ekranach w ciągu kilku sekund.
-title: '{highlight}Skrytki'
-subtitle: '{letters_black}Zapisywane w chwili zamknięcia · otwarte tylko w jednym miejscu naraz'
-own:
-  tooltip: '%vault_name%<nl>{letters_black}Użyto {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · wolne {success}%vault_free%<nl>{primary}Klik {letters_black}· {letters}otwórz<nl>{primary}PPM {letters_black}· {letters}zmień nazwę<nl>{primary}<key:key.sprint> + klik {letters_black}· {letters}zmień ikonę'
-admin:
-  tooltip: '%vault_name%<nl>{letters_black}Użyto {info}%vault_used%{letters_black}/{info}%vault_size%{letters_black} · wolne {success}%vault_free%<nl>{primary}Klik {letters_black}· {letters}otwórz<nl>{primary}PPM {letters_black}· {letters}zmień nazwę<nl>{primary}<key:key.sprint> + klik {letters_black}· {letters}historia'
-  icon: 'Ikona'
-  clear: 'Opróżnij'
-buy:
-  name: '{success}Kup #%vault_number%'
-  tooltip: '{success}Kup skrytkę #%vault_number%<nl>{letters_black}Jeszcze jedna skrytka, twoja na zawsze.<nl>{letters_black}Cena {highlight}%vault_price%<nl>{success}Klik {letters_black}· {letters}kup'
-locked:
-  name: '{muted}Zablokowana'
-  tooltip: '{warning}Skrytka #%vault_number%<nl>{letters_black}Odblokuje ją wyższa ranga.'
-empty:
-  title: 'Brak skrytek'
-  hint: 'Wyższa ranga odblokowuje więcej'
-foot: '{letters_black}Najedź na skrytkę, aby zobaczyć, co robi każdy klik'
-owner: '{letters_black}Właściciel skrytki'
-unlocked: '{letters}Odblokowane'
-bought: '{letters}Kupione'
-rows: '{letters}Rzędów każda'
-search:
-  hint: '{letters_black}Która skrytka zawiera przedmiot?'
-  button: 'Szukaj'
+# Palabras de la pantalla de cofres (screens/vaults.html), una por t="key" allí. Los tokens de color como {info} funcionan aquí; conserva
+# los %placeholders%. Los cambios se ven en las pantallas abiertas en pocos segundos.
+hold_keep: 'Trzymaj dalej…'
+hold_short: 'Trzymaj…'
 nav:
   vaults: 'Skrytki'
-keys: '{highlight}Klik {letters_black}otwórz   {highlight}PPM {letters_black}zmień nazwę   {highlight}<key:key.sprint> {letters_black}ikona'
-keys_staff: '{highlight}Klik {letters_black}otwórz   {highlight}PPM {letters_black}zmień nazwę   {highlight}<key:key.sprint> {letters_black}historia'
+  search: 'Szukaj'
+owner: '{letters_black}Skrytki gracza {info}%owner_name%'
+shelf:
+  kicker: 'TWOJE SKRYTKI'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}odblok. · {highlight}%vaults_bought% {letters_black}kupione · {info}%vaults_rows% {letters_black}rzędy każda'
+tile:
+  buy: '{success}Kup #%vault_number%'
+  locked: '{muted}Zablok.'
+empty:
+  title: 'Brak skrytek'
+  hint: 'Wyższa ranga odblokuje więcej'
+hint:
+  own: '{highlight}Klik {letters_black}wybierz · {highlight}PPM {letters_black}otwórz · {highlight}<key:key.sprint> {letters_black}ikona · {highlight}A/D {letters_black}strony'
+  staff: '{highlight}Klik {letters_black}wybierz · {highlight}PPM {letters_black}otwórz · {highlight}<key:key.sprint> {letters_black}historia · {highlight}A/D {letters_black}strony'
+sheet:
+  open: '⎵ Otwórz'
+  rename: 'Zmień nazwę'
+  icon: 'Ikona'
+  history: 'Historia'
+  clear: 'Trzymaj Opróżnij'
+  full: 'Pełna'
+  empty: 'Pusta'
+  stocked: 'Używana'
+  used: 'ZAJĘTE SLOTY'
+  free: '{letters_black}Wolne sloty: {success}%vault_free%'
+  for_sale: 'Na sprzedaż'
+  price: 'CENA'
+  buy: 'Trzymaj ⎵ Kup'
+  buy_about: '{letters}Jeszcze jedna skrytka, twoja na stałe.'
+  buy_hint: 'TRZYMAJ, BY ZAPŁACIĆ, BEZ PYTAŃ'
+  locked: 'Zablokowana'
+  locked_why: 'Wymaga wyższej rangi'
+  locked_about: '{letters}Wyższa ranga ją odblokuje.'
 found:
-  title: '{highlight}Szukaj'
-  subtitle: '{info}%search_hits% {letters_black}· {highlight}%search_query%'
-  back: '‹ Skrytki'
+  kicker: 'KTÓRA SKRYTKA TO MA'
+  hits: '{info}%search_hits% {letters_black}skrytek to zawiera'
+  back: 'Skrytki'
   holds: '{letters_black}Zawiera {info}%vault_amount%'
   go: '{info}Otwórz »'
-  empty: 'Nic tego nie zawiera'
+  empty: 'Nic tego nie ma'
+  empty_hint: 'Spróbuj innego przedmiotu'
+  hint: '{highlight}Klik {letters_black}otwórz · {highlight}A/D {letters_black}strony'

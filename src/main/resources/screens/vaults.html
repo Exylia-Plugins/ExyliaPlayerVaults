@@ -1,117 +1,218 @@
 <!--
-  Your vaults in the SCREEN menu style: every vault as a row with its icon, name and how full it is, the next one for
-  sale and the locked ones after it, your totals beside them, and search results as a page of the same screen. A vault's
-  contents stay a chest window. It stands for the chest menus lang/<code>/menus/user/vaults.yml and search.yml and reads
-  their values and rows, so it needs no code of its own. Staff opening somebody's vaults (/pvadmin list) get the same
-  screen with the staff tools on each row.
+  /pv in the game-UI design of the suite (ExyliaLib docs/screens-design.md): a rail (Vaults, Search), a header line with
+  the owner, and the stage under it. The vault list is a wall of chests with the picked vault's sheet beside it; search
+  results are a page of rows that open on click. A vault's contents stay a chest window. It stands for the chest menus
+  lang/<code>/menus/user/vaults.yml and search.yml and reads their values and rows, so it needs no code of its own beyond
+  the actions. Staff opening somebody's vaults (/pvadmin list) get the same screen with the staff tools on the sheet.
 
-  One file for every language: the words come from lang/<code>/screens/vaults.yml (t="key"). The look is in
-  theme.css; put your own rules in custom.css next to it and this file keeps updating with the plugin.
-  /exylialib screens check lists anything wrong with file:line:col; edits show on open screens within seconds.
+  Words: lang/<code>/screens/vaults.yml (t="key"). Look: vaults.css, every class under vl- on top of the library's kit
+  (your own rules go in custom.css next to it). /exylialib screens check lists anything wrong with file:line:col.
 
-  Values: owner_name, owner_id, vaults_unlocked, vaults_max, vaults_bought, vaults_rows (search also: search_query,
-  search_hits; the list's numbers are not known there, so the side bar leaves them out).
-  Rows (source="main") on the list: vault_number, vault_name, vault_icon, vault_used, vault_size, vault_free, vault_owner
-  and, on the one for sale, vault_price. row_template is "" (your own), "admin" (staff), "buy" or "locked".
+  State: view (list, search), pick_vaults (the vault number shown on the sheet; the first while nothing is picked).
+  Values: owner_name, owner_id, vaults_unlocked, vaults_max, vaults_bought, vaults_rows, staff_view (search also:
+    search_query, search_hits; the list's numbers are not known there).
+  Rows (source="main") on the list: vault_kind (own, admin, buy, locked; the sheet reads it, the tiles read row_template), vault_number, vault_name, vault_icon, vault_used, vault_size, vault_free, vault_owner
+    and, on the one for sale, vault_price. row_template is "" (your own), "admin" (staff), "buy" or "locked".
   Rows on search: vault_number, vault_name, vault_icon, vault_owner, vault_amount.
-  Actions: exyliaplayervaults:open|rename|icon|history|clear <owner> <number>, exyliaplayervaults:buy,
-  exyliaplayervaults:list <owner>, exyliaplayervaults:search <owner>.
+  Actions: exyliaplayervaults:open|rename|icon|history|clear <owner> <number> [hold], exyliaplayervaults:buy [hold],
+    exyliaplayervaults:list <owner>, exyliaplayervaults:search <owner>. Hold skips the chat confirm of buy and clear.
+
+  Sections and what to capture:
+    list / own: one vault, a page of 12 and several pages, a full vault, an empty one, the next one for sale, locked ones;
+      the sheet of an own vault, of the one for sale and of a locked one.
+    list / none: no vaults yet.
+    list / staff: somebody else's vaults, the sheet with History and the Empty hold.
+    search: several results, one result, nothing holds that.
 -->
-<screen version="2" backdrop="linear-gradient(to bottom, var(--primary)14, var(--info)06)" routes="menus/user/vaults:view=list,scroll.main=0 menus/user/search:view=search,scroll.main=0">
-  <row class="app">
-    <column class="side">
-      <row class="ident">
-        <img face="%owner_name%" class="ident-icon"/>
-        <column class="tight"><b class="ident-name">{info}%owner_name%</b><small t="owner">{letters_black}Vault owner</small></column>
-      </row>
-      <column class="nav">
-        <row class="nav-item" selected="${view != 'search'}" action="exyliaplayervaults:list %owner_id%"><box class="mark"/><item material="ender_chest"/><text t="nav.vaults">Vaults</text></row>
-        <row class="nav-item" selected="${view == 'search'}" action="exyliaplayervaults:search %owner_id%"><box class="mark"/><item material="spyglass"/><text t="search.button">Search</text></row>
-      </column>
-      <fragment if="view != 'search'">
-        <box class="rule"/>
-        <row class="stat"><small t="unlocked">{letters}Unlocked</small><box class="spacer"/><b>{info}%vaults_unlocked%{letters_black}/{info}%vaults_max%</b></row>
-        <row class="stat"><small t="bought">{letters}Bought</small><box class="spacer"/><b>{highlight}%vaults_bought%</b></row>
-        <row class="stat"><small t="rows">{letters}Rows each</small><box class="spacer"/><b>{info}%vaults_rows%</b></row>
-      </fragment>
-      <box class="spacer"/>
-      <p class="note" t="search.hint">{letters_black}Which vault holds an item?</p>
+<screen version="3" size="480x270" backdrop="linear-gradient(to bottom, var(--primary)1a, var(--primary)06)"
+        routes="menus/user/vaults:view=list,scroll.main=0 menus/user/search:view=search,scroll.main=0">
+  <row class="c-app">
+
+    <column class="c-side">
+      <c-rail name="vaults" icon="ENDER_CHEST" action="exyliaplayervaults:list %owner_id%" label="nav.vaults" on="view != 'search'">Vaults</c-rail>
+      <c-rail name="search" icon="SPYGLASS" action="exyliaplayervaults:search %owner_id%" label="nav.search" on="view == 'search'" tone="info">Search</c-rail>
     </column>
 
-    <column class="main">
-      <switch on="view">
-        <case value="search"><column id="page-search" class="page">
-          <row class="head">
-            <column class="title"><h1 t="found.title">{highlight}Search</h1>
-              <small t="found.subtitle">{info}%search_hits% {letters_black}· {highlight}%search_query%</small></column>
-            <box class="spacer"/>
-            <button class="ghost small" action="exyliaplayervaults:list %owner_id%" t="found.back">‹ Vaults</button>
-          </row>
-          <grid source="main" columns="2" rows="7" class="fill" track="%vault_number%">
-            <row class="vault" action="exyliaplayervaults:open %vault_owner% %vault_number%">
-              <item row material="%vault_icon%" class="row-icon"/>
-              <column class="tight grow"><b>%vault_name%</b>
-                <small t="found.holds">{letters_black}Holds {info}%vault_amount%</small></column>
-              <small t="found.go">{info}Open »</small>
-            </row>
-            <empty><text t="found.empty">Nothing holds that</text></empty>
-          </grid>
-          <row class="foot"><box class="spacer"/><pager for="main" keys="a d"/></row>
-        </column></case>
+    <column class="c-body">
+      <row class="c-hdr">
+        <c-tab if="view != 'search'" name="vaults" action="exyliaplayervaults:list %owner_id%" label="nav.vaults" on="true">Vaults</c-tab>
+        <c-tab else name="search" action="exyliaplayervaults:search %owner_id%" label="nav.search" on="true" tone="info">Search</c-tab>
+        <box class="spacer"/>
+        <img face="%owner_name%" class="vl-face"/>
+        <small t="owner">{letters_black}Vaults of {info}%owner_name%</small>
+      </row>
+      <box class="c-hair"/>
 
-        <default><column id="page-list" class="page">
-          <row class="head">
-            <column class="title"><h1 class="lib-shimmer" t="title">{highlight}Vaults</h1>
-              <small t="subtitle">{letters_black}Saved the moment you close one · open in one place at a time</small></column>
+      <column class="c-stage">
+        <switch on="view">
+
+        <!-- Search: a page of rows, one click opens the vault -->
+        <case value="search">
+          <column class="vl-find">
+            <row class="vl-top">
+              <c-back to="vaults" action="exyliaplayervaults:list %owner_id%"><text t="found.back">Vaults</text></c-back>
+              <box class="spacer"/>
+              <pager for="main" keys="a d"/>
+            </row>
+            <row class="vl-lens">
+              <item3d material="spyglass" spin class="vl-lens-icon"/>
+              <column class="vl-lens-text">
+                <small class="c-kicker" t="found.kicker">WHICH VAULT HOLDS IT</small>
+                <b class="t-h1 vl-query">%search_query%</b>
+                <small t="found.hits">{info}%search_hits% {letters_black}vaults hold it</small>
+              </column>
+            </row>
+            <grid source="main" columns="2" rows="6" track="%vault_number%" class="vl-hits">
+              <row id="vf-%vault_number%" class="c-card wide vl-hit" action="exyliaplayervaults:open %vault_owner% %vault_number%">
+                <item material="%vault_icon%" class="vl-icon"/>
+                <column class="vl-hit-text">
+                  <b class="vl-name">%vault_name%</b>
+                  <small t="found.holds">{letters_black}Holds {info}%vault_amount%</small>
+                </column>
+                <box class="spacer"/>
+                <small class="vl-go" t="found.go">{info}Open »</small>
+              </row>
+              <empty><c-empty icon="SPYGLASS" line="found.empty" hint="found.empty_hint"/></empty>
+            </grid>
+            <row class="vl-foot"><c-hint label="found.hint"/></row>
+          </column>
+        </case>
+
+        <!-- The list: the wall of chests and the sheet of the picked one -->
+        <default>
+          <row class="vl-wall">
+            <column class="vl-shelf">
+              <row class="vl-head">
+                <small class="c-kicker" t="shelf.kicker">YOUR VAULTS</small>
+                <small t="shelf.count">{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}unlocked · {highlight}%vaults_bought% {letters_black}bought · {info}%vaults_rows% {letters_black}rows each</small>
+                <box class="spacer"/>
+                <pager for="main" keys="a d"/>
+              </row>
+              <grid source="main" columns="4" rows="3" track="%vault_number%" class="vl-grid">
+                <switch on="row_template">
+                  <case value="buy">
+                    <column id="vt-%vault_number%" class="c-card vl-tile buy" action="set pick_vaults %vault_number%"
+                            selected="${pick('pick_vaults') == vault_number}">
+                      <item material="gold_ingot" class="vl-tile-icon"/>
+                      <small class="vl-tile-name" t="tile.buy">{success}Buy #%vault_number%</small>
+                      <small class="vl-tile-sub">{highlight}%vault_price%</small>
+                    </column>
+                  </case>
+                  <case value="locked">
+                    <column id="vt-%vault_number%" class="c-card dim vl-tile locked" action="set pick_vaults %vault_number%"
+                            selected="${pick('pick_vaults') == vault_number}">
+                      <item material="gray_dye" class="vl-tile-icon"/>
+                      <small class="vl-tile-name">{muted}#%vault_number%</small>
+                      <small class="vl-tile-sub" t="tile.locked">{muted}Locked</small>
+                    </column>
+                  </case>
+                  <case value="admin">
+                    <column id="vt-%vault_number%" class="c-card vl-tile" action="set pick_vaults %vault_number%"
+                            action-right="exyliaplayervaults:open %vault_owner% %vault_number%"
+                            action-shift="exyliaplayervaults:history %vault_owner% %vault_number%"
+                            selected="${pick('pick_vaults') == vault_number || (pick('pick_vaults') == '' &amp;&amp; vault_number == '1')}">
+                      <item material="%vault_icon%" class="vl-tile-icon"/>
+                      <small class="vl-tile-name">%vault_name%</small>
+                      <progress value="%vault_used%" max="%vault_size%" class="vl-fill"/>
+                      <small class="vl-tile-sub">{info}%vault_used%{letters_black}/{info}%vault_size%</small>
+                    </column>
+                  </case>
+                  <default>
+                    <column id="vt-%vault_number%" class="c-card vl-tile" action="set pick_vaults %vault_number%"
+                            action-right="exyliaplayervaults:open %vault_owner% %vault_number%"
+                            action-shift="exyliaplayervaults:icon %vault_owner% %vault_number%"
+                            selected="${pick('pick_vaults') == vault_number || (pick('pick_vaults') == '' &amp;&amp; vault_number == '1')}">
+                      <item material="%vault_icon%" class="vl-tile-icon"/>
+                      <small class="vl-tile-name">%vault_name%</small>
+                      <progress value="%vault_used%" max="%vault_size%" class="vl-fill"/>
+                      <small class="vl-tile-sub">{info}%vault_used%{letters_black}/{info}%vault_size%</small>
+                    </column>
+                  </default>
+                </switch>
+                <empty><c-empty icon="CHEST" line="empty.title" hint="empty.hint"/></empty>
+              </grid>
+              <row class="vl-foot">
+                <c-hint if="staff_view != 'true'" label="hint.own"/>
+                <c-hint else label="hint.staff"/>
+              </row>
+            </column>
+
+            <detail source="main" key="vault_number" state="pick_vaults" default="first">
+              <column class="c-detail vl-sheet">
+                <switch on="vault_kind">
+
+                  <!-- The next one for sale -->
+                  <case value="buy">
+                    <row class="vl-sheet-top">
+                      <item3d material="gold_ingot" spin class="vl-sheet-icon"/>
+                      <column class="vl-sheet-name">
+                        <b class="t-h1 vl-title">%vault_name%</b>
+                        <c-badge state="new"><text t="sheet.for_sale">For sale</text></c-badge>
+                      </column>
+                    </row>
+                    <small class="vl-wrap" t="sheet.buy_about">{letters}One more vault, yours for good.</small>
+                    <small class="c-kicker" t="sheet.price">PRICE</small>
+                    <c-token icon="gold_ingot" amount="%vault_price%"/>
+                    <box class="spacer"/>
+                    <button id="vl-buy" class="c-act main success" key="space" action="exyliaplayervaults:buy hold" action-hold="24t"
+                            t-hold-label="hold_keep" t="sheet.buy">Hold ⎵ Buy</button>
+                    <small class="vl-wrap c-kicker" t="sheet.buy_hint">HOLD TO PAY, NO QUESTIONS ASKED</small>
+                  </case>
+
+                  <!-- Out of reach for now -->
+                  <case value="locked">
+                    <row class="vl-sheet-top">
+                      <item3d material="gray_dye" spin class="vl-sheet-icon"/>
+                      <column class="vl-sheet-name">
+                        <b class="t-h1">{muted}#%vault_number%</b>
+                        <c-badge state="locked"><text t="sheet.locked">Locked</text></c-badge>
+                      </column>
+                    </row>
+                    <small class="vl-wrap" t="sheet.locked_about">{letters}A higher rank unlocks it.</small>
+                    <box class="spacer"/>
+                    <button class="c-act main success" disabled="true" t="sheet.open">⎵ Open</button>
+                    <small class="c-why vl-wrap" t="sheet.locked_why">Needs a higher rank</small>
+                  </case>
+
+                  <!-- A vault of the owner's: yours, or one a staff member looks at -->
+                  <default>
+                    <row class="vl-sheet-top">
+                      <item3d material="%vault_icon%" spin class="vl-sheet-icon"/>
+                      <column class="vl-sheet-name">
+                        <b class="t-h1 vl-title">%vault_name%</b>
+                        <c-badge if="vault_free == '0'" state="maxed"><text t="sheet.full">Full</text></c-badge>
+                        <c-badge if="vault_free != '0' &amp;&amp; vault_used == '0'" state="new"><text t="sheet.empty">Empty</text></c-badge>
+                        <c-badge if="vault_free != '0' &amp;&amp; vault_used != '0'" state="owned"><text t="sheet.stocked">In use</text></c-badge>
+                      </column>
+                    </row>
+                    <column class="c-bar">
+                      <row class="c-bar-line">
+                        <small class="t-label" t="sheet.used">SLOTS USED</small>
+                        <box class="spacer"/>
+                        <small>{info}%vault_used%{letters_black}/{info}%vault_size%</small>
+                      </row>
+                      <progress value="%vault_used%" max="%vault_size%" class="thick"/>
+                    </column>
+                    <small class="c-stat" t="sheet.free">{letters_black}Free slots: {success}%vault_free%</small>
+                    <box class="spacer"/>
+                    <c-act-main action="exyliaplayervaults:open %vault_owner% %vault_number%" tone="primary"><text t="sheet.open">⎵ Open</text></c-act-main>
+                    <row class="vl-pair">
+                      <button class="c-act primary vl-half" action="exyliaplayervaults:rename %vault_owner% %vault_number%" t="sheet.rename">Rename</button>
+                      <button class="c-act primary vl-half" action="exyliaplayervaults:icon %vault_owner% %vault_number%" t="sheet.icon">Icon</button>
+                    </row>
+                    <row if="vault_kind == 'admin'" class="vl-pair">
+                      <button class="c-act ghost vl-half" action="exyliaplayervaults:history %vault_owner% %vault_number%" t="sheet.history">History</button>
+                      <button class="c-act danger vl-half" action="exyliaplayervaults:clear %vault_owner% %vault_number% hold" action-hold="24t"
+                              t-hold-label="hold_short" t="sheet.clear">Hold Empty</button>
+                    </row>
+                  </default>
+                </switch>
+              </column>
+            </detail>
           </row>
-          <grid source="main" columns="2" rows="7" class="fill" track="%vault_number%">
-            <switch on="row_template">
-              <case value="buy">
-                <row class="vault buy" action="exyliaplayervaults:buy" t-tooltip="buy.tooltip">
-                  <item row material="gold_ingot" class="row-icon"/>
-                  <column class="tight grow"><b t="buy.name">{success}Buy #%vault_number%</b>
-                    <small>{highlight}%vault_price%</small></column>
-                </row>
-              </case>
-              <case value="locked">
-                <row class="vault locked" disabled="disabled" t-tooltip="locked.tooltip">
-                  <item row material="gray_dye" class="row-icon"/>
-                  <column class="tight grow"><b>{muted}#%vault_number%</b>
-                    <small t="locked.name">{muted}Locked</small></column>
-                </row>
-              </case>
-              <case value="admin">
-                <row class="vault" action="exyliaplayervaults:open %vault_owner% %vault_number%"
-                     action-right="exyliaplayervaults:rename %vault_owner% %vault_number%"
-                     action-shift="exyliaplayervaults:history %vault_owner% %vault_number%" t-tooltip="admin.tooltip">
-                  <item row material="chest" class="row-icon"/>
-                  <column class="tight grow"><b>%vault_name%</b>
-                    <row class="tools"><progress value="%vault_used%" max="%vault_size%" class="bar short"/>
-                      <button class="tool" action="exyliaplayervaults:icon %vault_owner% %vault_number%" t="admin.icon">Icon</button>
-                      <button class="tool danger" action="exyliaplayervaults:clear %vault_owner% %vault_number%" t="admin.clear">Empty</button></row></column>
-                </row>
-              </case>
-              <default>
-                <row class="vault" action="exyliaplayervaults:open %vault_owner% %vault_number%"
-                     action-right="exyliaplayervaults:rename %vault_owner% %vault_number%"
-                     action-shift="exyliaplayervaults:icon %vault_owner% %vault_number%" t-tooltip="own.tooltip">
-                  <item row material="chest" class="row-icon"/>
-                  <column class="tight grow"><b>%vault_name%</b>
-                    <progress value="%vault_used%" max="%vault_size%" class="bar"/></column>
-                  <small>{info}%vault_used%{letters_black}/{info}%vault_size%</small>
-                </row>
-              </default>
-            </switch>
-            <empty><text t="empty.title">No vaults yet</text><small t="empty.hint">A higher rank unlocks more</small></empty>
-          </grid>
-          <row class="foot">
-            <small class="keys" if="!staff_view" t="keys">{highlight}Click {letters_black}open   {highlight}Right {letters_black}rename   {highlight}Sprint {letters_black}icon</small>
-            <small class="keys" if="staff_view" t="keys_staff">{highlight}Click {letters_black}open   {highlight}Right {letters_black}rename   {highlight}Sprint {letters_black}history</small>
-            <box class="spacer"/>
-            <pager for="main" keys="a d"/>
-          </row>
-        </column></default>
-      </switch>
+        </default>
+        </switch>
+      </column>
     </column>
   </row>
 </screen>
