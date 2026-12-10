@@ -1,6 +1,6 @@
 package net.exylia.exyliaPlayerVaults.ui;
 
-import net.exylia.lib.screen.Node;
+import net.exylia.lib.screen.ScreenLint;
 import net.exylia.lib.screen.Screen;
 import net.exylia.lib.screen.ScreenMarkup;
 import net.exylia.lib.screen.ScreenSession;
@@ -67,50 +67,26 @@ class VaultsScreenLayoutTest {
     }
 
     private static void check(String name, Map<String, Object> values, List<UiEntry> rows, String... expect) throws Exception {
-        ScreenMarkup markup = ScreenMarkup.load(FOLDER.resolve("vaults.html"), FOLDER.resolve("vaults.css"));
-        markup.rows("main", s -> rows);
-        for (String action : List.of("exyliaplayervaults:open", "exyliaplayervaults:rename", "exyliaplayervaults:icon",
-                "exyliaplayervaults:history", "exyliaplayervaults:clear", "exyliaplayervaults:buy", "exyliaplayervaults:list",
-                "exyliaplayervaults:search")) {
-            markup.action(action, (event, args) -> { });
-        }
-        assertEquals(List.of(), markup.problems(), name);
-        Session session = new Session(markup.screen());
-        session.state.putAll(values);
         List<String> problems = new ArrayList<>();
-        List<Layout.Placed> placed = Layout.lay(markup.screen().render().apply(session), 480, 270);
-        assertFalse(placed.isEmpty(), name);
-        for (String word : expect) {
-            assertTrue(placed.stream().anyMatch(b -> b.node().text() != null && b.node().text().toString().contains(word)),
-                    name + " shows no \"" + word + "\"");
-        }
-        // The flat budget of the library: 400 displays; one text or one background is one.
-        long displays = placed.stream().filter(b -> b.node().text() != null || b.node().background() != null || b.node().outline() != null).count();
-        assertTrue(displays <= 400, name + " draws " + displays + " boxes");
-        List<Layout.Placed> clickable = new ArrayList<>();
-        for (Layout.Placed box : placed) {
-            Node node = box.node();
-            if (node.text() != null && node.wrap() <= 0 && (node.background() != null || node.outline() != null)) {
-                double wanted = Math.max(node.height(), Layout.LINE * node.scale() + node.padTop() + node.padBottom());
-                if (box.h() + 0.01 < wanted) problems.add(name + " cut " + box.key() + " " + box.h() + "/" + wanted);
+        for (ScreenLint.Lang lang : ScreenLint.languages(Path.of("src/main/resources"), "vaults")) {
+            ScreenMarkup markup = ScreenMarkup.loadWithWords(FOLDER.resolve("vaults.html"), lang.words(), FOLDER.resolve("vaults.css"));
+            markup.rows("main", s -> rows);
+            for (String action : List.of("exyliaplayervaults:open", "exyliaplayervaults:rename", "exyliaplayervaults:icon",
+                    "exyliaplayervaults:history", "exyliaplayervaults:clear", "exyliaplayervaults:buy", "exyliaplayervaults:list",
+                    "exyliaplayervaults:search")) {
+                markup.action(action, (event, args) -> { });
             }
-            if (box.x() >= 36 && box.y() >= 28 && node.text() != null && (box.y() + box.h() > 268 || box.x() + box.w() > 476)) {
-                problems.add(name + " text past the canvas " + box.key() + " " + box.x() + "," + box.y() + " " + box.w() + "x" + box.h());
-            }
-            if (!node.pointable() || box.x() < 36) continue;
-            clickable.add(box);
-            if (box.x() < 4 || box.y() < 4 || box.x() + box.w() > 476 || box.y() + box.h() > 266) {
-                problems.add(name + " outside " + box.key() + " " + box.x() + "," + box.y() + " " + box.w() + "x" + box.h());
-            }
-        }
-        for (int i = 0; i < clickable.size(); i++) {
-            for (int j = i + 1; j < clickable.size(); j++) {
-                Layout.Placed a = clickable.get(i), b = clickable.get(j);
-                boolean apart = a.x() + a.w() <= b.x() + 0.01 || b.x() + b.w() <= a.x() + 0.01
-                        || a.y() + a.h() <= b.y() + 0.01 || b.y() + b.h() <= a.y() + 0.01;
-                boolean nested = (a.x() <= b.x() && a.y() <= b.y() && a.x() + a.w() >= b.x() + b.w() && a.y() + a.h() >= b.y() + b.h())
-                        || (b.x() <= a.x() && b.y() <= a.y() && b.x() + b.w() >= a.x() + a.w() && b.y() + b.h() >= a.y() + a.h());
-                if (!apart && !nested) problems.add(name + " overlap " + a.key() + " / " + b.key());
+            assertEquals(List.of(), markup.problems(), lang.code() + " " + name);
+            problems.addAll(ScreenLint.check(lang.code() + " " + name, markup, values));
+            if (lang.code().equals("en")) {
+                Session session = new Session(markup.screen());
+                session.state.putAll(values);
+                List<Layout.Placed> placed = Layout.lay(markup.screen().render().apply(session), 480, 270);
+                assertFalse(placed.isEmpty(), name);
+                for (String word : expect) {
+                    assertTrue(placed.stream().anyMatch(b -> b.node().text() != null && b.node().text().toString().contains(word)),
+                            name + " shows no \"" + word + "\"");
+                }
             }
         }
         assertEquals(List.of(), problems.stream().distinct().toList());
