@@ -122,6 +122,9 @@ public final class VaultsManager {
     /** Vaults whose window is on its way up from the database, with whose click it is. */
     private final Map<String, Object> opening = new ConcurrentHashMap<>();
 
+    /** Writes waiting to be tried again, which a shutdown runs at once. */
+    private final Map<Object, Runnable> waiting = new ConcurrentHashMap<>();
+
     /** Every hold this server has on a vault, until its lock is given back. */
     private final Set<CompletableFuture<?>> holds = ConcurrentHashMap.newKeySet();
 
@@ -608,13 +611,30 @@ public final class VaultsManager {
             }
             CompletableFuture<Outcome> later = new CompletableFuture<>();
             try {
-                core.getTasks().runAsyncLater(100L, () -> saveUntilLanded(holder, row)
+                later(100L, () -> saveUntilLanded(holder, row)
                         .whenComplete((again, ignored) -> later.complete(again == null ? Outcome.FAILED : again)));
             } catch (RuntimeException stopped) {
                 later.complete(Outcome.FAILED);
             }
             return later;
         });
+    }
+
+    /**
+     * Tries a write again after a wait, which a shutdown cuts short: the
+     * server runs no scheduled task while it disables plugins, so a wait left
+     * alone would take its vault's last write down with it.
+     */
+    void later(long ticks, Runnable again) {
+        Object wait = new Object();
+        waiting.put(wait, again);
+        if (stopping) resume(wait);
+        else core.getTasks().runAsyncLater(ticks, () -> resume(wait));
+    }
+
+    private void resume(Object wait) {
+        Runnable again = waiting.remove(wait);
+        if (again != null) again.run();
     }
 
     private static List<ItemStack> present(ItemStack[] contents) {
@@ -634,7 +654,7 @@ public final class VaultsManager {
         core.getDebug().warn("Could not write the vault " + row.id() + ", trying again: " + failure.getMessage());
         CompletableFuture<Outcome> retried = new CompletableFuture<>();
         try {
-            core.getTasks().runAsyncLater(20L * attempt, () -> save(holder, row, attempt + 1)
+            later(20L * attempt, () -> save(holder, row, attempt + 1)
                     .whenComplete((outcome, ignored) -> retried.complete(outcome == null ? Outcome.FAILED : outcome)));
         } catch (RuntimeException stopped) {
             retried.complete(Outcome.FAILED);
@@ -982,6 +1002,7 @@ public final class VaultsManager {
                 viewer.closeInventory();
             }
         }
+        for (Object wait : List.copyOf(waiting.keySet())) resume(wait);
         List<CompletableFuture<?>> pending = List.copyOf(holds);
         if (!pending.isEmpty()) {
             try {

@@ -1,21 +1,29 @@
 package net.exylia.exyliaPlayerVaults.manager;
 
+import net.exylia.exyliaPlayerVaults.ExyliaPlayerVaults;
 import net.exylia.exyliaPlayerVaults.database.VaultEntity;
 import net.exylia.exyliaPlayerVaults.testing.TestServer;
 import net.exylia.lib.database.Databases;
 import net.exylia.lib.database.MemoryDatabase;
 import net.exylia.lib.database.Repository;
+import net.exylia.lib.task.TaskScheduler;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Proxy;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * A vault window's writes land only over the row it read.
@@ -105,5 +113,37 @@ class VaultWriteTest {
 
         assertEquals(VaultsManager.Outcome.WRITTEN, outcome);
         assertEquals(600L, stored(owner));
+    }
+
+    @Test
+    @DisplayName("a write waiting to be tried again is tried at once when the server stops")
+    void shutdownCutsTheWaitShort() throws Exception {
+        ExyliaPlayerVaults core = TestServer.allocate(ExyliaPlayerVaults.class);
+        // The server's scheduler, which runs nothing while plugins are being disabled.
+        TestServer.set(core, "tasks", Proxy.newProxyInstance(TaskScheduler.class.getClassLoader(),
+                new Class<?>[]{TaskScheduler.class}, (proxy, method, args) -> null));
+        VaultsManager stopping = TestServer.allocate(VaultsManager.class);
+        TestServer.set(stopping, "core", core);
+        for (String map : List.of("windows", "viewing", "opening", "waiting")) {
+            TestServer.set(stopping, map, new ConcurrentHashMap<>());
+        }
+        TestServer.set(stopping, "holds", ConcurrentHashMap.newKeySet());
+        AtomicInteger tried = new AtomicInteger();
+
+        stopping.later(100L, tried::incrementAndGet);
+        assertEquals(0, tried.get());
+        stopping.shutdown();
+
+        assertEquals(1, tried.get(), "the vault's last write was left waiting");
+    }
+
+    @Test
+    @DisplayName("a row whose stored count is above the stacks read back is not readable")
+    void unreadableStacksNoticed() {
+        String owner = UUID.randomUUID().toString();
+        assertFalse(new VaultEntity("a", owner, 1, new ItemStack[54], 3, 0L, 1L).readable());
+        assertFalse(new VaultEntity("a", owner, 1, null, 3, 0L, 1L).readable());
+        assertTrue(new VaultEntity("a", owner, 1, null, 0, 0L, 1L).readable());
+        assertTrue(new VaultEntity("a", owner, 1, null, null, 0L, null).readable());
     }
 }
