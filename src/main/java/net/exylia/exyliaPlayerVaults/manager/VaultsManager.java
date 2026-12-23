@@ -204,6 +204,12 @@ public final class VaultsManager {
                 .exceptionally(failure -> null)
                 .thenCompose(name -> locks.holdRenewing(key, lease -> repo.findFresh(key)
                         .thenCompose(found -> {
+                            if (found.isPresent() && !found.get().readable()) {
+                                return CompletableFuture.failedFuture(new IllegalStateException("The row holds "
+                                        + found.get().used() + " stack(s) and only " + VaultEntity.count(found.get().contents())
+                                        + " could be read here (saved by a newer Minecraft version?). It stays shut on this"
+                                        + " server, since a window would save the vault without the others."));
+                            }
                             CompletableFuture<Boolean> closed = new CompletableFuture<>();
                             // The retired callback matters: a viewer who quit or died while
                             // the row was loading must still give the lock back.
@@ -818,7 +824,7 @@ public final class VaultsManager {
 
         return locks.hold(key, () -> repo.findFresh(key).thenCompose(found -> {
             ItemStack[] before = found.map(VaultEntity::contents).orElse(new ItemStack[0]);
-            if (onlyIfEmpty && VaultEntity.count(before) > 0) return CompletableFuture.completedFuture(Replaced.OCCUPIED);
+            if (onlyIfEmpty && found.isPresent() && found.get().usedSlots() > 0) return CompletableFuture.completedFuture(Replaced.OCCUPIED);
             if (found.isEmpty() && VaultEntity.count(contents) == 0) return CompletableFuture.completedFuture(Replaced.DONE);
             VaultEntity row = new VaultEntity(owner, number, contents, ThreadLocalRandom.current().nextLong());
             CompletableFuture<Boolean> wrote = found.isPresent()

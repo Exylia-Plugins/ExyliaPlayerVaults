@@ -59,6 +59,15 @@ public record VaultEntity(
         return used != null ? used : count(contents);
     }
 
+    /**
+     * Whether every stored stack could be read. A stack this server cannot
+     * read (one saved by a newer Minecraft version) comes back as an empty
+     * slot, and writing the vault again would erase it.
+     */
+    public boolean readable() {
+        return used == null || count(contents) >= used;
+    }
+
     /** How many slots of these contents hold something. */
     public static int count(ItemStack[] contents) {
         if (contents == null) return 0;
