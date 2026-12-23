@@ -196,9 +196,7 @@ public final class VaultAccess {
                     if (failure != null) {
                         // Neither charged-and-counted nor refused for sure: refunding could hand out
                         // a vault for free, keeping the money could take it for nothing. Staff decide.
-                        core.getDebug().error("A vault purchase by " + player.getName() + " (" + id + ") for "
-                                + Economy.info(currency).format(price) + " could not be confirmed: the money was taken."
-                                + " Check playervaults_buyers (expected " + (bought + 1) + ") and refund if it is " + bought + ".", failure);
+                        unconfirmed(player, price, bought, failure);
                         core.getMessages().send(player, VaultMessages.get().unreadable());
                         load(id);
                         return;
@@ -216,8 +214,16 @@ public final class VaultAccess {
                     }
                 }, () -> {
                     buying.remove(id);
-                    if (failure == null && !Boolean.TRUE.equals(won)) Economy.of(currency).pay(id, price, Transaction.of("playervaults:refund"));
+                    if (failure != null) unconfirmed(player, price, bought, failure);
+                    else if (!Boolean.TRUE.equals(won)) Economy.of(currency).pay(id, price, Transaction.of("playervaults:refund"));
                 }));
+    }
+
+    /** Tells staff about a purchase that was charged and whose count nobody could confirm. */
+    private void unconfirmed(Player player, BigDecimal price, int bought, Throwable failure) {
+        core.getDebug().error("A vault purchase by " + player.getName() + " (" + player.getUniqueId() + ") for "
+                + format(price) + " could not be confirmed: the money was taken."
+                + " Check playervaults_buyers (expected " + (bought + 1) + ") and refund if it is " + bought + ".", failure);
     }
 
     /** Whether the row holds the count a purchase wrote, asking again while the database does not answer. */
@@ -254,7 +260,11 @@ public final class VaultAccess {
                     if (Bukkit.getPlayer(player) != null) purchased.put(player, row.map(VaultBuyer::purchased).orElse(0));
                 })
                 .exceptionally(failure -> {
-                    core.getDebug().error("Could not read how many vaults " + player + " bought.", failure);
+                    core.getDebug().error("Could not read how many vaults " + player + " bought; reading it again shortly.", failure);
+                    // Until it is read, the vaults they bought are locked to them.
+                    core.getTasks().runAsyncLater(600L, () -> {
+                        if (Bukkit.getPlayer(player) != null) load(player);
+                    });
                     return null;
                 });
     }
