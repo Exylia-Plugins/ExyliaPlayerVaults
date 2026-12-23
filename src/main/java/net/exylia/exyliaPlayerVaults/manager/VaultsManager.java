@@ -296,6 +296,9 @@ public final class VaultsManager {
         }
         List<RewardEntry> owed = new ArrayList<>(keep ? List.of() : overflow(contents, reach));
         owed.addAll(pushed);
+        // Owed before the window opens: when another plugin refuses the open, the write that
+        // lets go of the vault already leaves these stacks out.
+        holder.owe(owed);
 
         windows.put(holder.key(), holder);
         viewing.put(viewer.getUniqueId(), holder.key());
@@ -321,7 +324,6 @@ public final class VaultsManager {
             // lands, a failed write would pay it again on the next open.
             // Whichever write of this window lands first pays it, the close
             // included.
-            holder.owe(owed);
             write(holder, snapshot(holder), false);
             core.getMessages().send(viewer, text.returned(), Values.of().put("count", owed.size()).put("number", number));
         }
