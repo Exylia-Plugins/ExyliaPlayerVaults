@@ -10,7 +10,7 @@
 # Chaque coffre : %vault_number% %vault_name% %vault_icon% %vault_used% %vault_size%
 #                 %vault_free% %vault_owner% et, sur celui en vente, %vault_price%
 
-menu-version: 3
+menu-version: 4
 
 title: "{primary}&lCOFFRES {letters_black}» {highlight}%owner_name% {muted}%current_page%/%total_pages%"
 size: 54
@@ -125,6 +125,9 @@ pagination:
         - "  {letters_black}· {letters}Page{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "previous_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
     next:
       slot: 50
       sound: "minecraft:item.book.page_turn|1.0|1.0"
@@ -134,6 +137,9 @@ pagination:
         - "  {letters_black}· {letters}Page{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "next_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
 
 items:
   search:

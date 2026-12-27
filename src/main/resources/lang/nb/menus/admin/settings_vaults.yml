@@ -2,7 +2,7 @@
 #
 # Hvelvinnstillingene en admin justerer. Resten står i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Hvelv"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Hvelv"
 size: 36
 type: SIMPLE
 

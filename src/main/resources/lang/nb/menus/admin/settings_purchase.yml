@@ -2,7 +2,7 @@
 #
 # Ekstra hvelv kjøpt for penger. Resten står i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Kjøp"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Kjøp"
 size: 27
 type: SIMPLE
 

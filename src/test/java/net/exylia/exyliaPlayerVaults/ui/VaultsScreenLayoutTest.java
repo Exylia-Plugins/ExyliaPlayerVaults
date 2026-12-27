@@ -117,7 +117,7 @@ class VaultsScreenLayoutTest {
     @Test
     void staff() throws Exception {
         check("staff", with(base("list"), v -> put(v, "staff_view", "true")), vaults(27, 27, true));
-        check("staff picked", with(base("list"), v -> put(v, "staff_view", "true", "pick_vaults", "9")), vaults(27, 27, true), "History", "Hold Empty");
+        check("staff picked", with(base("list"), v -> put(v, "staff_view", "true", "pick_vaults", "9")), vaults(27, 27, true), "History", "Empty");
     }
 
     @Test

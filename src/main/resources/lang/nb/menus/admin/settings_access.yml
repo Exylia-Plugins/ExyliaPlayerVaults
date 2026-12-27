@@ -2,7 +2,7 @@
 #
 # Hvor og når et hvelv kan åpnes. Resten står i config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Tilgang"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Tilgang"
 size: 27
 type: SIMPLE
 

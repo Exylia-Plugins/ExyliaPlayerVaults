@@ -11,7 +11,7 @@
 # Verdier: %vault_owner% %vault_number% %vault_name% %previous_number%
 #         %next_number% %vaults_unlocked%
 
-menu-version: 1
+menu-version: 2
 
 filler:
   material: GRAY_STAINED_GLASS_PANE

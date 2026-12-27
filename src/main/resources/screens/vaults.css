@@ -4,43 +4,76 @@
    they take the primary tone; the one for sale takes success. */
 
 small, b, h1, h2, text, button { flex-direction: row; gap: 3px; align-items: center; }
-small { font-size: 7px; }
+small { font-size: 8px; }
+button { text-align: center; }
+empty { gap: 0; padding: 0; }
 .spacer { flex-grow: 1; }
+
+/* The kit's small print, at a size that reads */
+.c-kicker { font-size: 7px; color: var(--secondary); }
+.c-rail-label, .c-badge small, .c-hint small, .t-label { font-size: 7px; }
+.c-tab small { font-size: 8px; }
+.c-badge { height: 10px; }
+.c-why { font-size: 7px; color: var(--error-light); }
+.c-hint { height: 9px; align-items: center; }
+.c-side { width: 40px; }
+.c-body { padding: 0 8px 0 4px; }
+.c-stage { padding: 4px 0 0 0; }
+.c-card[selected] { background: var(--primary)66; outline: 1px var(--secondary-light); transform: none; }
+
 .vl-face { width: 12px; height: 12px; }
-.vl-foot { flex-direction: row; align-items: center; height: 10px; }
-.vl-top { flex-direction: row; align-items: center; height: 14px; }
-.vl-wrap { max-width: 136px; white-space: normal; font-size: 6px; }
+.vl-view { gap: 4px; height: 234px; }
+.vl-foot { flex-direction: row; align-items: center; gap: 8px; height: 10px; }
+.vl-none { width: 428px; height: 158px; align-items: center; justify-content: center; }
 
-/* The list: a wall of chests and the sheet */
-.vl-wall { flex-direction: row; gap: 8px; height: 232px; align-items: stretch; }
-.vl-shelf { width: 266px; gap: 4px; }
-.vl-head { flex-direction: row; align-items: center; gap: 6px; height: 12px; }
+/* The wall */
+.vl-head { flex-direction: row; align-items: center; gap: 10px; height: 11px; }
+.vl-count { max-width: 330px; white-space: nowrap; }
 .vl-grid { gap: 4px; stagger: 1t; }
-.vl-tile { width: 63px; height: 62px; padding: 5px 0 0 0; gap: 2px; align-items: center; transition: transform 3t ease-out; }
-.vl-tile-icon { width: 20px; height: 20px; }
-.vl-tile-name { font-size: 6px; max-width: 58px; color: var(--letters); }
-.vl-tile-sub { font-size: 6px; }
-.vl-fill { width: 48px; height: 2px; color: var(--info); }
-.vl-tile.buy { background: var(--success)18; }
-.vl-tile.buy:hover { background: var(--success)38; }
-.vl-tile.locked { background: var(--s1); }
+.c-card.vl-tile { width: 104px; height: 50px; padding: 5px; gap: 4px; align-items: start; justify-content: center; }
+.vl-tile-top { flex-direction: row; align-items: center; gap: 5px; height: 28px; }
+.vl-tile-icon { width: 26px; height: 26px; }
+.vl-tile-text { gap: 2px; }
+.vl-tile-name { font-size: 8px; font-weight: normal; width: 62px; max-width: 62px; white-space: normal; }
+.vl-tile-sub { width: 62px; white-space: nowrap; }
+.vl-tile-foot { font-size: 7px; width: 94px; white-space: nowrap; color: var(--letters-black); }
+.vl-tile-foot.why { color: var(--error-light); }
+.vl-fill { width: 94px; height: 5px; color: var(--info); }
+.vl-fill.full { color: var(--error-light); }
+.c-card.vl-tile.buy { background: var(--success)18; }
+.c-card.vl-tile.buy:hover { background: var(--success)38; }
+.c-card.vl-tile.locked { background: var(--s1); }
+.c-card.vl-tile.buy[selected], .c-card.vl-tile.locked[selected] { background: var(--primary)66; }
 
-.vl-sheet { gap: 4px; height: 232px; }
-.vl-sheet-top { flex-direction: row; align-items: center; gap: 6px; }
-.vl-sheet-icon { width: 36px; height: 36px; align-items: center; justify-content: center; }
-.vl-sheet-name { gap: 3px; }
-.vl-title { max-width: 92px; }
+/* The band: the picked vault, its tools and the one action */
+.vl-slot { height: 43px; }
+.vl-wall { height: 158px; }
+.vl-band { flex-direction: row; align-items: center; gap: 8px; width: 428px; height: 43px; padding: 0 8px; background: var(--s1); outline: 1px var(--primary)70; }
+.vl-band-icon { width: 30px; height: 30px; }
+.vl-band-text { width: 110px; gap: 3px; }
+.vl-band-text.wide { width: 240px; }
+.vl-band-line { flex-direction: row; align-items: center; gap: 6px; height: 11px; }
+.vl-title { font-size: 11px; width: 110px; white-space: nowrap; }
+.wide .vl-title { width: auto; max-width: 150px; }
+.vl-price { font-size: 11px; }
+.vl-free { max-width: 66px; white-space: nowrap; }
+.vl-say { max-width: 240px; white-space: normal; }
+.vl-tools { width: 136px; gap: 3px; }
 .vl-pair { flex-direction: row; gap: 4px; }
-.vl-half { width: 67px; padding: 0 2px; }
+.vl-pair .c-act { width: 66px; height: 16px; padding: 0 2px; font-size: 8px; }
+.vl-do { width: 112px; }
+.vl-do .c-act { height: 24px; font-size: 10px; font-weight: bold; }
+.vl-do .c-why, .vl-pay { max-width: 112px; white-space: normal; }
+.vl-pay { font-size: 7px; color: var(--letters-black); }
 
 /* Search */
-.vl-find { gap: 4px; height: 232px; }
-.vl-lens { flex-direction: row; align-items: center; gap: 8px; height: 36px; }
-.vl-lens-icon { width: 32px; height: 32px; align-items: center; justify-content: center; }
-.vl-lens-text { gap: 1px; }
-.vl-query { max-width: 340px; }
+.vl-lens { flex-direction: row; align-items: center; gap: 8px; height: 43px; padding: 0 8px; background: var(--s1); outline: 1px var(--info)60; }
+.vl-lens-icon { width: 34px; height: 34px; }
+.vl-lens-text { gap: 3px; }
+.vl-query { font-size: 13px; width: 230px; white-space: nowrap; }
+.vl-hits-count { font-size: 9px; }
 .vl-hits { gap: 4px; stagger: 1t; }
-.vl-hit { width: 210px; transition: transform 3t ease-out; }
-.vl-icon { width: 14px; height: 14px; }
-.vl-name { font-size: 7px; max-width: 120px; }
-.vl-hit-text { gap: 0; }
+.c-card.vl-hit { flex-direction: row; align-items: center; width: 212px; height: 31px; padding: 0 7px; gap: 7px; }
+.vl-hit-icon { width: 20px; height: 20px; }
+.vl-hit-text { gap: 2px; }
+.vl-hit-name { font-size: 9px; width: 118px; white-space: nowrap; }

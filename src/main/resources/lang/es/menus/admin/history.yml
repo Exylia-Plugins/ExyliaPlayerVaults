@@ -72,6 +72,9 @@ pagination:
         - "  {letters_black}· {letters}Página{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "previous_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
     next:
       slot: 50
       sound: "minecraft:item.book.page_turn|1.0|1.0"
@@ -81,6 +84,9 @@ pagination:
         - "  {letters_black}· {letters}Página{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - "next_page"
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
 
 items:
   header:
