@@ -1,0 +1,137 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Ekstra hvelv kjøpt for penger. Resten står i config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Kjøp"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: GOLD_INGOT
+    name: "<gradient:{primary}:{secondary_light}>Kjøp</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Ekstra hvelv spillere kjøper fra"
+      - " {letters}hvelvlisten for penger."
+
+  purchase-enabled:
+    slot: 11
+    material: EMERALD
+    name: "{letters}Kjøp {letters_black}▸ <gradient:{primary}:{secondary_light}>Kjøping</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Lar spillere kjøpe flere hvelv"
+      - " {letters}enn det rangen gir dem."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:star} {letters}Kjøp{letters_black}: %purchase_purchase_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %purchase_purchase_enabled_default%"
+      - ""
+      - "%purchase_purchase_enabled_click%"
+    actions:
+      - "exyliaplayervaults:setting purchase purchase.enabled"
+
+  purchase-currency:
+    slot: 12
+    material: SUNFLOWER
+    name: "{letters}Kjøp {letters_black}▸ <gradient:{primary}:{secondary_light}>Valuta</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva hvelv betales med."
+      - " {letters}Tom bruker standardvalutaen."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Valuta{letters_black}: %purchase_purchase_currency%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %purchase_purchase_currency_default%"
+      - ""
+      - "%purchase_purchase_currency_click%"
+    actions:
+      - "exyliaplayervaults:setting purchase purchase.currency"
+
+  purchase-base-price:
+    slot: 13
+    material: GOLD_INGOT
+    name: "{letters}Kjøp {letters_black}▸ <gradient:{primary}:{secondary_light}>Grunnpris</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hva det første kjøpte hvelvet"
+      - " {letters}koster."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Pris{letters_black}: %purchase_purchase_base_price%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %purchase_purchase_base_price_default%"
+      - ""
+      - "%purchase_purchase_base_price_click%"
+    actions:
+      - "exyliaplayervaults:setting purchase purchase.base-price"
+
+  purchase-price-multiplier:
+    slot: 14
+    material: GOLD_NUGGET
+    name: "{letters}Kjøp {letters_black}▸ <gradient:{primary}:{secondary_light}>Prismultiplikator</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvert neste hvelv koster så"
+      - " {letters}mange ganger det forrige."
+      - " {letters}1.0 gir samme pris."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Multiplikator{letters_black}: %purchase_purchase_price_multiplier%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %purchase_purchase_price_multiplier_default%"
+      - ""
+      - "%purchase_purchase_price_multiplier_click%"
+    actions:
+      - "exyliaplayervaults:setting purchase purchase.price-multiplier"
+
+  purchase-max-purchases:
+    slot: 15
+    material: HOPPER
+    name: "{letters}Kjøp {letters_black}▸ <gradient:{primary}:{secondary_light}>Kjøpsgrense</gradient>"
+    lore:
+      - "{letters_black}Kjøpsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Flest hvelv én spiller"
+      - " {letters}kan kjøpe."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:star} {letters}Grense{letters_black}: %purchase_purchase_max_purchases%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %purchase_purchase_max_purchases_default%"
+      - ""
+      - "%purchase_purchase_max_purchases_click%"
+    actions:
+      - "exyliaplayervaults:setting purchase purchase.max-purchases"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Innstillinger</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliaplayervaults:settings_hub"

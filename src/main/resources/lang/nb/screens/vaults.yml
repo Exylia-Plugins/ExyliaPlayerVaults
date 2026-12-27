@@ -1,0 +1,48 @@
+# Tekstene på hvelvskjermen (screens/vaults.html), én per t="key" der. Fargekoder som {info} virker her; behold
+# %placeholders%-verdiene. Endringer vises på åpne skjermer i løpet av sekunder.
+hold_keep: 'Hold videre…'
+hold_short: 'Hold…'
+nav:
+  vaults: 'Hvelv'
+  search: 'Søk'
+owner: '{letters_black}Hvelvene til {info}%owner_name%'
+shelf:
+  kicker: 'DINE HVELV'
+  count: '{info}%vaults_unlocked%{letters_black}/{info}%vaults_max% {letters_black}låst opp · {highlight}%vaults_bought% {letters_black}kjøpt · {info}%vaults_rows% {letters_black}rader hver'
+tile:
+  buy: '{success}Kjøp #%vault_number%'
+  locked: '{muted}Låst'
+empty:
+  title: 'Ingen hvelv ennå'
+  hint: 'En høyere rang gir flere'
+hint:
+  own: '{highlight}Klikk {letters_black}velg · {highlight}Høyreklikk {letters_black}åpne · {highlight}<key:key.sprint> {letters_black}ikon · {highlight}A/D {letters_black}sider'
+  staff: '{highlight}Klikk {letters_black}velg · {highlight}Høyreklikk {letters_black}åpne · {highlight}<key:key.sprint> {letters_black}historikk · {highlight}A/D {letters_black}sider'
+sheet:
+  open: '⎵ Åpne'
+  rename: 'Nytt navn'
+  icon: 'Ikon'
+  history: 'Historikk'
+  clear: 'Hold Tøm'
+  full: 'Fullt'
+  empty: 'Tomt'
+  stocked: 'I bruk'
+  used: 'PLASSER BRUKT'
+  free: '{letters_black}Ledige plasser: {success}%vault_free%'
+  for_sale: 'Til salgs'
+  price: 'PRIS'
+  buy: 'Hold ⎵ Kjøp'
+  buy_about: '{letters}Ett hvelv til, ditt for alltid.'
+  buy_hint: 'HOLD FOR Å BETALE, UTEN SPØRSMÅL'
+  locked: 'Låst'
+  locked_why: 'Krever høyere rang'
+  locked_about: '{letters}En høyere rang låser det opp.'
+found:
+  kicker: 'HVILKET HVELV HAR DET'
+  hits: '{info}%search_hits% {letters_black}hvelv har det'
+  back: 'Hvelv'
+  holds: '{letters_black}Har {info}%vault_amount%'
+  go: '{info}Åpne »'
+  empty: 'Ingenting har det'
+  empty_hint: 'Prøv en annen ting'
+  hint: '{highlight}Klikk {letters_black}åpne · {highlight}A/D {letters_black}sider'

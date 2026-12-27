@@ -1,0 +1,136 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Hvor og når et hvelv kan åpnes. Resten står i config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Tilgang"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: IRON_DOOR
+    name: "<gradient:{primary}:{secondary_light}>Tilgang</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor og når et hvelv kan"
+      - " {letters}åpnes, og enderkisten."
+
+  restrictions-open-cooldown:
+    slot: 11
+    material: CLOCK
+    name: "{letters}Tilgang {letters_black}▸ <gradient:{primary}:{secondary_light}>Nedkjøling</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor lenge en spiller venter mellom"
+      - " {letters}å åpne to hvelv. 0 er av."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Ventetid{letters_black}: %access_restrictions_open_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %access_restrictions_open_cooldown_default%"
+      - ""
+      - "%access_restrictions_open_cooldown_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.open-cooldown"
+
+  restrictions-block-in-combat:
+    slot: 12
+    material: IRON_SWORD
+    name: "{letters}Tilgang {letters_black}▸ <gradient:{primary}:{secondary_light}>Sperr i kamp</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Nekter å åpne et hvelv mens"
+      - " {letters}spilleren er i kamp."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:kills} {letters}Sperret{letters_black}: %access_restrictions_block_in_combat%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %access_restrictions_block_in_combat_default%"
+      - ""
+      - "%access_restrictions_block_in_combat_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.block-in-combat"
+
+  restrictions-disabled-worlds:
+    slot: 13
+    material: GRASS_BLOCK
+    name: "{letters}Tilgang {letters_black}▸ <gradient:{primary}:{secondary_light}>Deaktiverte verdener</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Verdener der hvelv ikke kan"
+      - " {letters}åpnes, etter navn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Verdener{letters_black}: %access_restrictions_disabled_worlds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %access_restrictions_disabled_worlds_default%"
+      - ""
+      - "%access_restrictions_disabled_worlds_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.disabled-worlds"
+
+  restrictions-disabled-game-modes:
+    slot: 14
+    material: COMPASS
+    name: "{letters}Tilgang {letters_black}▸ <gradient:{primary}:{secondary_light}>Deaktiverte moduser</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Spillmoduser der hvelv ikke kan"
+      - " {letters}åpnes, som SPECTATOR."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Moduser{letters_black}: %access_restrictions_disabled_game_modes%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %access_restrictions_disabled_game_modes_default%"
+      - ""
+      - "%access_restrictions_disabled_game_modes_click%"
+    actions:
+      - "exyliaplayervaults:setting access restrictions.disabled-game-modes"
+
+  replace-ender-chests:
+    slot: 15
+    material: ENDER_CHEST
+    name: "{letters}Tilgang {letters_black}▸ <gradient:{primary}:{secondary_light}>Erstatt enderkister</gradient>"
+    lore:
+      - "{letters_black}Tilgangsinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Åpner hvelvlisten i stedet for"
+      - " {letters}spillerens enderkiste."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Erstattet{letters_black}: %access_replace_ender_chests%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %access_replace_ender_chests_default%"
+      - ""
+      - "%access_replace_ender_chests_click%"
+    actions:
+      - "exyliaplayervaults:setting access replace-ender-chests"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>Innstillinger</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - "exyliaplayervaults:settings_hub"
