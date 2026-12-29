@@ -138,6 +138,8 @@ public final class VaultsManager {
     private TaskHandle checkpoints;
     private volatile boolean stopping;
 
+    private final PlayerSaves playerSaves = new PlayerSaves();
+
     public VaultsManager(ExyliaPlayerVaults core, PluginDatabase database) {
         this.core = core;
         this.repo = database.repository(VaultEntity.class);
@@ -484,7 +486,7 @@ public final class VaultsManager {
                 return (last ? saveUntilLanded(holder, row) : save(holder, row, 1)).thenApply(outcome -> switch (outcome) {
                     case WRITTEN -> {
                         holder.stored(contents, row.version());
-                        savePlayer(holder.viewer());
+                        savePlayer(holder.viewer(), last);
                         yield true;
                     }
                     case CONFLICT -> {
@@ -520,14 +522,31 @@ public final class VaultsManager {
      * inventory the item came from or went to is only on disk at the server's
      * next autosave. A crash between the two reloads the old inventory, and
      * the item is then in both places.
+     *
+     * <p>Coalesced by {@link PlayerSaves}: the save is a synchronous disk write
+     * inside the tick, so a burst of writes is saved once a window, and the
+     * write a window closes with at once.
      */
-    private void savePlayer(UUID viewer) {
+    private void savePlayer(UUID viewer, boolean closing) {
         if (stopping || !VaultSettings.get().vaults().savePlayerOnWrite()) return;
         Player player = Bukkit.getPlayer(viewer);
         if (player == null) return;
-        core.getTasks().runAtEntity(player, () -> {
-            if (player.isOnline()) player.saveData();
-        });
+        long delay = playerSaves.request(viewer, System.currentTimeMillis(), closing);
+        if (delay == PlayerSaves.CARRIED) return;
+        Runnable save = () -> {
+            if (!player.isOnline()) {
+                playerSaves.dropped(viewer);
+                return;
+            }
+            playerSaves.saved(viewer, System.currentTimeMillis());
+            player.saveData();
+        };
+        Runnable gone = () -> playerSaves.dropped(viewer);
+        if (delay == 0L) {
+            core.getTasks().runAtEntity(player, save, gone);
+        } else {
+            core.getTasks().runAtEntityLater(player, (delay + 49L) / 50L, save, gone);
+        }
     }
 
     /** How a save ended. */
